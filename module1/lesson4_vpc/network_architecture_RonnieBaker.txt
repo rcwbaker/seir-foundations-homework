@@ -1,0 +1,48 @@
+NETWORK ARCHITECTURE — Ronnie Baker
+Designed for region: us-east-1
+Availability Zones:  us-east-1a, us-east-1b, us-east-1c
+
+VPC
+  Name:        ronnie-vpc
+  CIDR:        10.193.0.0/16
+
+Public Subnet
+A: 10.193.1.0/24
+B: 10.193.2.0/24
+C: 10.193.3.0/24
+
+
+Private Subnet 1
+A: 10.193.11.0/24
+B: 10.193.12.0/24
+C: 10.193.13.0/24
+
+Private Subnet 2
+A: 10.193.21.0/24
+B: 10.193.22.0/24
+C: 10.193.23.0/24
+
+
+WHY I DESIGNED IT THIS WAY
+(at least 5 sentences)
+
+The VPC is 10.193.0.0/16, inside the RFC 1918 Class A private range
+10.0.0.0/8, so it is never routed on the public internet and stays clear of
+Theo's 10.20.0.0/16 and the 172.31.0.0/16 default VPC. The /16 means the first
+16 bits (10.193) are fixed as the network and the last 16 bits are mine to
+divide, which gives 2^16 = 65,536 addresses or 256 possible /24 blocks.
+Every subnet is a /24, so the first 24 bits (10.193.X) name the subnet and the
+last 8 bits are hosts: 2^8 = 256 addresses, minus the 5 AWS reserves (.0
+network, .1 VPC router, .2 DNS, .3 future use, .255 last), leaves 251 usable
+addresses per subnet and 2,259 across all nine.
+You can read the tier and AZ from the third octet alone: 1-3 is the public
+tier, 11-13 is Private 1 (app), 21-23 is Private 2 (data), and the last digit
+is the AZ (1 = us-east-1a, 2 = us-east-1b, 3 = us-east-1c), so 10.193.22.81 is
+a Private 2 host in us-east-1b.
+Each tier has one subnet in each of three AZs, so losing one AZ leaves the
+other two serving traffic (REL10-BP01), and the public tier is the only one
+with a route to the Internet Gateway, which keeps app and data servers off the
+internet (SEC05-BP01).
+Only 9 of the 256 /24 blocks are used and the gaps between tiers (4-10,
+14-20, 24-255) are left free, so new AZs or tiers can be added later without
+renumbering anything (REL02-BP03).

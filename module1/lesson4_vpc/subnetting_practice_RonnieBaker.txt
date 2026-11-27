@@ -1,0 +1,206 @@
+SUBNETTING PRACTICE — Ronnie Baker
+
+Bit weights used throughout:  128 64 32 16 8 4 2 1
+Total addresses = 2^(32 - prefix).  AWS usable = total - 5.
+
+======================================================================
+QUESTIONS 1-7 (Theo's RFC_1918_Explanation.md)
+======================================================================
+
+Q1: Convert 21 and 23 to binary.
+Answer: 21 = 00010101, 23 = 00010111
+Work:
+  21: 128 no, 64 no, 32 no, 16 yes (21-16=5), 8 no, 4 yes (5-4=1), 2 no, 1 yes
+      128 64 32 16 8 4 2 1
+        0  0  0  1 0 1 0 1   = 16+4+1 = 21
+  23: 16 yes (23-16=7), 8 no, 4 yes (7-4=3), 2 yes (3-2=1), 1 yes
+        0  0  0  1 0 1 1 1   = 16+4+2+1 = 23
+
+Q2: Identify the tier and AZ for 10.20.12.50.
+Answer: Private Subnet 1 (app tier), AZ B (us-east-1b)
+Work: In the Balerica plan the third octet names the subnet. 12 sits in the
+  11-13 group, which is Private 1. Its last digit is 2, which is the second AZ,
+  B. 10.20.12.50 falls in 10.20.12.0/24 (10.20.12.0 - 10.20.12.255).
+
+Q3: Calculate the mask, total addresses and AWS assignable addresses for /26.
+Answer: 255.255.255.192; 64 total; 59 AWS assignable
+Work:
+  /26 = 26 ones: 11111111.11111111.11111111.11000000
+  Last octet 11000000 = 128+64 = 192  ->  255.255.255.192
+  Host bits = 32-26 = 6  ->  2^6 = 64 total
+  AWS usable = 64 - 5 = 59
+
+Q4: Does 10.20.13.0/24 overlap 10.20.0.0/20?
+Answer: Yes
+Work: /20 mask third octet = 11110000 = 240, block size 256-240 = 16.
+  10.20.0.0/20 runs from 10.20.0.0 to 10.20.15.255 (third octets 0-15).
+  10.20.13.0/24 runs 10.20.13.0 - 10.20.13.255. 13 is between 0 and 15, so the
+  /24 sits completely inside the /20: they overlap.
+
+Q5: Is 172.31.255.254 RFC 1918? What about 172.32.0.1?
+Answer: 172.31.255.254 yes; 172.32.0.1 no
+Work: The range is 172.16.0.0/12. /12 fixes the first 8 bits (172) plus the
+  first 4 bits of the second octet.
+    16 = 0001 0000   <- fixed bits are 0001
+    31 = 0001 1111   first 4 bits 0001 -> match -> private
+    32 = 0010 0000   first 4 bits 0010 -> no match -> public
+  So 172.16.x.x - 172.31.x.x is private and 172.32.0.1 is just outside it.
+
+Q6: Why can an EC2 instance in a public subnet connect to a private Aurora
+    instance without a NAT gateway?
+Answer: Because both are in the same VPC, the "local" route sends the traffic
+  directly; the packet never leaves the VPC, so no NAT is needed. The Aurora
+  security group still has to allow the traffic.
+Work: Every VPC route table has 10.20.0.0/16 -> local. The destination
+  (e.g. 10.20.22.81) matches both 10.20.0.0/16 and 0.0.0.0/0; the /16 is longer
+  (more specific) so it wins. NAT is only for private hosts reaching the
+  internet, not for traffic between subnets. A route is not permission: the
+  database SG must allow the port (e.g. 3306/5432) from the app.
+
+Q7: Divide 10.20.50.0/24 into four /26 networks.
+Answer: 10.20.50.0/26, 10.20.50.64/26, 10.20.50.128/26, 10.20.50.192/26
+Work: 4 subnets = 2^2 -> borrow 2 bits -> /24+2 = /26. Size = 256/4 = 64.
+  .0-.63, .64-.127, .128-.191, .192-.255
+
+======================================================================
+EASY (8-12)
+======================================================================
+
+Q8: Convert 192 to binary.
+Answer: 11000000
+Work: 128 yes (192-128=64), 64 yes (64-64=0), rest 0.
+      128 64 32 16 8 4 2 1
+        1  1  0  0 0 0 0 0   = 128+64 = 192
+
+Q9: Convert 00101101 to decimal.
+Answer: 45
+Work: 128 64 32 16 8 4 2 1
+        0  0  1  0 1 1 0 1   = 32+8+4+1 = 45
+
+Q10: How many total addresses are in a /28? How many usable in AWS?
+Answer: 16 total, 11 usable in AWS
+Work: host bits = 32-28 = 4 -> 2^4 = 16. AWS reserves 5 -> 16-5 = 11.
+
+Q11: 10.0.0.0/8: first and last addresses? Is 10.255.255.254 private?
+     Is 11.0.0.1?
+Answer: First 10.0.0.0, last 10.255.255.255. 10.255.255.254 is private.
+  11.0.0.1 is not.
+Work: /8 fixes only the first octet (10 = 00001010); the other 24 bits can be
+  anything. All host bits 0 -> 10.0.0.0; all host bits 1 -> 10.255.255.255.
+  10.255.255.254 starts with 10, so it is inside. 11 = 00001011 does not match
+  the fixed 00001010, so 11.0.0.1 is outside the range (a public address).
+
+Q12: Write the /20 mask in dotted decimal. Show binary first.
+Answer: 255.255.240.0
+Work: 20 ones then 12 zeros:
+  11111111.11111111.11110000.00000000
+  third octet 11110000 = 128+64+32+16 = 240  ->  255.255.240.0
+
+======================================================================
+MEDIUM (13-17)
+======================================================================
+
+Q13: 10.20.37.200/22 - network address, last address, AWS usable range,
+     usable count?
+Answer: Network 10.20.36.0, last 10.20.39.255, AWS usable 10.20.36.4 -
+  10.20.39.254, 1,019 usable
+Work: /22 mask = 255.255.252.0; block size in 3rd octet = 256-252 = 4.
+  Multiples of 4: ...32, 36, 40. Largest at or below 37 = 36.
+  Subnet covers third octets 36-39 -> 10.20.36.0 - 10.20.39.255.
+  Total = 2^(32-22) = 2^10 = 1,024.
+  AWS reserves: 10.20.36.0 (network), .36.1 (router), .36.2 (DNS),
+  .36.3 (future), 10.20.39.255 (last).
+  Usable = 1,024-5 = 1,019, from 10.20.36.4 to 10.20.39.254.
+
+Q14: VPC 10.84.0.0/16. Which can be subnets: a) 10.84.4.0/22 b) 10.84.6.0/23
+     c) 10.84.5.0/23 d) 10.85.0.0/24? Overlaps?
+Answer: a) valid, b) valid, c) invalid, d) invalid. a and b overlap.
+Work:
+  a) 10.84 matches the VPC. /22 needs 3rd octet multiple of 4; 4 = 4x1 OK.
+     Range 10.84.4.0 - 10.84.7.255.
+  b) 10.84 matches. /23 needs a multiple of 2; 6 = 2x3 OK.
+     Range 10.84.6.0 - 10.84.7.255.
+  c) 10.84 matches, but 5 is odd, so it is not on a /23 boundary
+     (5 = 00000101; the last host bit of the 3rd octet is set). The /23 that
+     contains .5 is 10.84.4.0/23. AWS rejects it.
+  d) 10.85 is not 10.84, so it is outside the VPC.
+  Overlap: b (6.0-7.255) is fully inside a (4.0-7.255), so a and b overlap
+  and can't both exist in the same VPC.
+
+Q15: Need at least 500 usable in AWS. Smallest subnet that works?
+Answer: /23 (512 total, 507 usable)
+Work: need 500+5 = 505 total. Powers of 2: 256 < 505 <= 512.
+  512 = 2^9 -> 9 host bits -> /32-9 = /23 -> 512-5 = 507 usable (>= 500 OK).
+  One size smaller is /24: 256-5 = 251 usable, which is less than 500.
+
+Q16: Split 10.84.10.0/24 into 8 equal subnets.
+Answer: /27 each:
+  10.84.10.0/27, 10.84.10.32/27, 10.84.10.64/27, 10.84.10.96/27,
+  10.84.10.128/27, 10.84.10.160/27, 10.84.10.192/27, 10.84.10.224/27
+Work: 8 = 2^3 -> borrow 3 bits -> /24+3 = /27. Size = 256/8 = 32.
+  0, 0+32=32, 64, 96, 128, 160, 192, 224 (224+32 = 256 = end).
+
+Q17: Mask 255.255.255.224 - prefix, total, AWS usable?
+Answer: /27, 32 total, 27 AWS usable
+Work: 224 = 128+64+32 -> 11100000 -> 3 ones. 255.255.255 = 24 ones.
+  24+3 = /27. Host bits = 5 -> 2^5 = 32. 32-5 = 27.
+
+======================================================================
+HARD (18-20)
+======================================================================
+
+Q18: VPC 10.50.0.0/16. 3 public subnets >= 200 usable, 6 private >= 1,000
+     usable, 3 AZs. No overlap, valid boundaries.
+Answer:
+  Public  A 10.50.1.0/24    B 10.50.2.0/24    C 10.50.3.0/24
+  Priv 1  A 10.50.16.0/22   B 10.50.20.0/22   C 10.50.24.0/22
+  Priv 2  A 10.50.32.0/22   B 10.50.36.0/22   C 10.50.40.0/22
+Work:
+  Sizes: public needs 200+5 = 205 -> next power of 2 is 256 -> /24
+    (251 usable). /25 = 128-5 = 123, too small.
+  Private needs 1,000+5 = 1,005 -> next power of 2 is 1,024 -> /22
+    (1,019 usable). /23 = 512-5 = 507, too small.
+  Boundaries: any /24 is valid. A /22 must start on a 3rd octet that is a
+    multiple of 4.
+  Placement: public /24s live in 1-3. The private /22s start at 16 so
+    there is a clear gap after the public area.
+    Private 1: 16 (16-19), 20 (20-23), 24 (24-27)  -> all multiples of 4
+    Private 2: 32 (32-35), 36 (36-39), 40 (40-43)  -> all multiples of 4
+  Overlap check by 3rd-octet ranges: 1, 2, 3, 16-19, 20-23, 24-27,
+    32-35, 36-39, 40-43. No range touches another, so nothing overlaps.
+    A/B/C = the AZs in order, and 28-31 and 44-255 are left free for growth.
+
+Q19: Route table: 10.20.0.0/16 local, 10.30.0.0/16 pcx-0abc, 0.0.0.0/0
+     igw-0abc. Which route for a) 10.20.22.81 b) 10.30.4.4 c) 8.8.8.8
+     d) 10.99.0.5?
+Answer: a) local  b) pcx-0abc  c) igw-0abc  d) igw-0abc (then dropped)
+Work: Longest prefix match: list every route that contains the destination,
+  pick the largest prefix number.
+  a) 10.20.22.81 matches 10.20.0.0/16 and 0.0.0.0/0 -> /16 wins -> local.
+  b) 10.30.4.4 matches 10.30.0.0/16 and 0.0.0.0/0 -> /16 wins -> peering.
+  c) 8.8.8.8 matches only 0.0.0.0/0 -> IGW.
+  d) 10.99.0.5 doesn't match 10.20/16 or 10.30/16, only 0.0.0.0/0 -> IGW.
+  Why 10.20.22.81 doesn't go to the IGW: 0.0.0.0/0 does match it, but /0 is
+  the least specific route possible; the /16 local route is more specific, so
+  it always wins.
+  What really happens in d): the packet is sent toward the IGW, but 10.99.0.5
+  is an RFC 1918 address. Routers on the public internet don't carry routes
+  for private ranges (and usually filter them), so the packet is dropped and
+  never reaches 10.99.0.5. To reach a private network like that you need a
+  specific route over peering, VPN, Direct Connect, or a Transit Gateway.
+
+Q20: Office is 10.0.0.0/12. Which VPC CIDRs are safe: a) 10.20.0.0/16
+     b) 10.8.0.0/16 c) 10.15.0.0/16 d) 10.16.0.0/12?
+Answer: Safe: a) and d). Overlap: b) and c).
+Work: 10.0.0.0/12 fixes the first 12 bits: 00001010 + the first 4 bits of the
+  second octet, which are 0000. So the office owns second octets
+  0000 0000 (0) to 0000 1111 (15) = 10.0.0.0 - 10.15.255.255.
+                   128 64 32 16 | 8 4 2 1
+  office  0   =     0  0  0  0  | 0 0 0 0   fixed bits 0000
+  a) 20       =     0  0  0  1  | 0 1 0 0   0001 != 0000 -> SAFE
+  b) 8        =     0  0  0  0  | 1 0 0 0   0000 = 0000  -> OVERLAPS
+  c) 15       =     0  0  0  0  | 1 1 1 1   0000 = 0000  -> OVERLAPS
+  d) 16       =     0  0  0  1  | 0 0 0 0   0001 != 0000 -> SAFE
+  d) is a /12 too, so it covers 10.16.0.0 - 10.31.255.255 (fixed bits 0001),
+  which starts right after the office range ends. No shared addresses.
+  (My own VPC, 10.193.0.0/16: 193 = 1100 0001 -> 1100 != 0000 -> also safe.)

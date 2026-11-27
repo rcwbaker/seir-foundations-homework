@@ -4,6 +4,8 @@
 **Assigned:** Balerica Cisco class, 2026-11-23  
 **Task:** Build a network diagram of my home network in Cisco Packet Tracer, with every device.
 
+![Packet Tracer topology](home_network_pt.png)
+
 ![Home network diagram](home_network_diagram.png)
 
 ## Device inventory
@@ -17,23 +19,23 @@ Discovered 2026-11-26 from my MacBook: default route, an ARP ping sweep of 192.1
 | MacBook Air (M1) | Wi-Fi 5 GHz, ch 40, 802.11ac, WPA2 | 192.168.8.176 (DHCP) | Laptop-PT with a wireless NIC |
 | AirPods | Bluetooth to the MacBook | — | not modeled in PT (Bluetooth); noted on the diagram |
 
-## Packet Tracer build steps
+## Packet Tracer build (done 2026-11-27)
 
-1. **Network Devices → Wireless Devices → HomeRouter-PT-AC**: drag it to the workspace and rename it `Home-Router`.
-   - GUI tab → LAN IP `192.168.8.1`, mask `255.255.255.0`, DHCP on (start `192.168.8.100`).
-   - Wireless tab → 5 GHz SSID `Home-WiFi`, WPA2-PSK.
-2. **Network Devices → WAN Emulation → Cloud-PT**: rename it `Internet`. Connect the Copper Straight-Through cable from the cloud's Ethernet port to the router's **Internet** port.
-3. **End Devices → Laptop-PT**: rename it `MacBook-Air`.
-   - Physical tab → power off, swap the NIC for **WPC300N** (or the AC wireless module), power on.
-   - Desktop → PC Wireless → connect to `Home-WiFi`. IP Configuration → DHCP; it should get a 192.168.8.x address.
-4. Add a **Note** for "AirPods — Bluetooth to MacBook".
-5. Test: from MacBook-Air → Desktop → Command Prompt → `ping 192.168.8.1`.
-6. Save as `home_network_RonnieBaker.pkt` in this folder. Add a screenshot `home_network_pt.png`.
+| PT device | Name | Settings |
+|---|---|---|
+| Cloud-PT | Cloud0 (Internet / ISP) | Ethernet6 → router **Internet** port, copper straight-through |
+| HomeRouter-PT-AC | Wireless Router0 | LAN IP **192.168.8.1/24**, DHCP server on (192.168.8.100–149) |
+| Laptop-PT | MacBook-Air | wired NIC swapped for a **WPC300N** wireless card, joined the router's Wi-Fi, IP by DHCP → **192.168.8.100**, gateway 192.168.8.1 |
+
+**Test:** `ping 192.168.8.1` from MacBook-Air: 4 sent, 4 received, 0% loss ([`ping_test.png`](ping_test.png)).
+
+In real life the MacBook has 192.168.8.176 on 5 GHz. In PT it gets the first DHCP address, .100, on the WPC300N's 2.4 GHz radio. AirPods are Bluetooth-only and aren't on the IP network, so they are shown only on the diagram.
 
 ## Files
 
 | File | Status |
 |---|---|
-| `home_network_diagram.png` | Done |
-| `home_network_RonnieBaker.pkt` | TBD (build in Packet Tracer) |
-| `home_network_pt.png` | TBD |
+| [`home_network_RonnieBaker.pkt`](home_network_RonnieBaker.pkt) | Done |
+| [`home_network_pt.png`](home_network_pt.png) | Done: PT topology screenshot |
+| [`ping_test.png`](ping_test.png) | Done |
+| [`home_network_diagram.png`](home_network_diagram.png) | Done |

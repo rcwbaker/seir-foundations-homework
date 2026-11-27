@@ -17,7 +17,7 @@
 | Subnet Mask - Explained video | — | No |
 | Professor Messer Network+ 1.6 and 1.7 | — | No |
 | Network architecture | [`network_architecture_RonnieBaker.txt`](network_architecture_RonnieBaker.txt) | Yes |
-| Class EC2 lab in my VPC: port 80, one per public subnet | `screenshots/public_subnet_a.jpg`, `public_subnet_b.jpg`, `public_subnet_c.jpg` | No |
+| Class EC2 lab in my VPC: port 80, one per public subnet | [`public_subnet_a.jpg`](screenshots/public_subnet_a.jpg), [`public_subnet_b.jpg`](screenshots/public_subnet_b.jpg), [`public_subnet_c.jpg`](screenshots/public_subnet_c.jpg) | Yes |
 | EC2 instance table (below) | in this README | Yes |
 | Notes: how I put each EC2 in a different subnet | [`lesson4_notes.md`](lesson4_notes.md) | Yes |
 | Cisco Binary Game | `screenshots/binary_game_high_score.jpg` | No |
@@ -32,6 +32,8 @@
 
 | Instance | Date (local) | Time zone | AZ | Public subnet (from my design) | Private IPv4 | VPC ID | Instance ID | Public IPv4 DNS | Screenshot | Terminated? |
 |----------|--------------|-----------|----|--------------------------------|--------------|--------|-------------|-----------------|------------|-------------|
-| A | 2026-11-26 | America/Chicago | us-east-1a | 10.193.1.0/24 | 10.193.1.132 | vpc-019b03236a38d3e55 | i-0358bd4cdb2719813 | ec2-3-234-143-39.compute-1.amazonaws.com | `screenshots/public_subnet_a.jpg` | No |
-| B | 2026-11-26 | America/Chicago | us-east-1b | 10.193.2.0/24 | 10.193.2.19 | vpc-019b03236a38d3e55 | i-085ac4451b1f6140e | ec2-44-204-29-207.compute-1.amazonaws.com | `screenshots/public_subnet_b.jpg` | No |
-| C | 2026-11-26 | America/Chicago | us-east-1c | 10.193.3.0/24 | 10.193.3.29 | vpc-019b03236a38d3e55 | i-07b0117c47a09351b | ec2-54-224-72-59.compute-1.amazonaws.com | `screenshots/public_subnet_c.jpg` | No |
+| A | 2026-11-26 | America/Chicago | us-east-1a | 10.193.1.0/24 | 10.193.1.132 | vpc-019b03236a38d3e55 | i-0358bd4cdb2719813 | ec2-3-234-143-39.compute-1.amazonaws.com | `screenshots/public_subnet_a.jpg` | Yes |
+| B | 2026-11-26 | America/Chicago | us-east-1b | 10.193.2.0/24 | 10.193.2.19 | vpc-019b03236a38d3e55 | i-085ac4451b1f6140e | ec2-44-204-29-207.compute-1.amazonaws.com | `screenshots/public_subnet_b.jpg` | Yes |
+| C | 2026-11-26 | America/Chicago | us-east-1c | 10.193.3.0/24 | 10.193.3.29 | vpc-019b03236a38d3e55 | i-07b0117c47a09351b | ec2-54-224-72-59.compute-1.amazonaws.com | `screenshots/public_subnet_c.jpg` | Yes |
+
+Screenshots taken 2026-11-26 10:53 PM CT. All three instances were terminated afterwards. The VPC, IGW, route table, subnets, and security group were deleted, and a final check found 0 volumes, 0 Elastic IPs, and 0 NAT gateways left.

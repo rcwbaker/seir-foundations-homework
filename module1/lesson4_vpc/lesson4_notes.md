@@ -23,4 +23,4 @@ What went wrong: Chrome's "always use secure connections" setting rewrote `http:
 
 ## Cleanup
 
-Terminate all three instances. Check EC2 → Volumes and Elastic IPs for leftovers, then delete the security group, subnets, route table, IGW, and VPC.
+Done 2026-11-26: terminated all three instances, then deleted the security group, the three subnets, the public route table, the IGW (detached first), and the VPC. Leftover check: only the default VPC remains, with 0 EBS volumes, 0 Elastic IPs, and 0 NAT gateways.

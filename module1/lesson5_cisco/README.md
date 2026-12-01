@@ -33,6 +33,12 @@ Discovered 2026-11-26 from my MacBook: default route, an ARP ping sweep of 192.1
 
 In real life the MacBook has 192.168.8.176 on 5 GHz. In PT it gets the first DHCP address, .100, on the WPC300N's 2.4 GHz radio. AirPods are Bluetooth-only and aren't on the IP network, so they are shown only on the diagram.
 
+## NetAcad course: Getting Started with Cisco Packet Tracer
+
+Completed 2026-12-01 (2 hours), as assigned in Week 3.
+
+![Packet Tracer certificate](packet_tracer_certificate.png)
+
 ## Files
 
 | File | Status |
@@ -41,3 +47,4 @@ In real life the MacBook has 192.168.8.176 on 5 GHz. In PT it gets the first DHC
 | [`home_network_pt.png`](home_network_pt.png) | Done: PT topology screenshot |
 | [`ping_test.png`](ping_test.png) | Done |
 | [`home_network_diagram.png`](home_network_diagram.png) | Done |
+| [`packet_tracer_certificate.pdf`](packet_tracer_certificate.pdf) | Done: NetAcad certificate, 2026-12-01 |

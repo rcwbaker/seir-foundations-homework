@@ -36,6 +36,7 @@ Work: /20 mask third octet = 11110000 = 240, block size 256-240 = 16.
   10.20.0.0/20 runs from 10.20.0.0 to 10.20.15.255 (third octets 0-15).
   10.20.13.0/24 runs 10.20.13.0 - 10.20.13.255. 13 is between 0 and 15, so the
   /24 sits completely inside the /20: they overlap.
+Fixed: I got this wrong on my first try; the corrected answer and work are above. Key point: a /20 covers 16 third octets (0-15), so 10.20.13.0/24 sits inside it.
 
 Q5: Is 172.31.255.254 RFC 1918? What about 172.32.0.1?
 Answer: 172.31.255.254 yes; 172.32.0.1 no
@@ -56,6 +57,7 @@ Work: Every VPC route table has 10.20.0.0/16 -> local. The destination
   (more specific) so it wins. NAT is only for private hosts reaching the
   internet, not for traffic between subnets. A route is not permission: the
   database SG must allow the port (e.g. 3306/5432) from the app.
+Fixed: I got this wrong on my first try; the corrected answer and work are above. Key point: same-VPC traffic uses the local route; NAT is only for private hosts reaching the internet, and the database SG must still allow the port.
 
 Q7: Divide 10.20.50.0/24 into four /26 networks.
 Answer: 10.20.50.0/26, 10.20.50.64/26, 10.20.50.128/26, 10.20.50.192/26
@@ -111,6 +113,7 @@ Work: /22 mask = 255.255.252.0; block size in 3rd octet = 256-252 = 4.
   AWS reserves: 10.20.36.0 (network), .36.1 (router), .36.2 (DNS),
   .36.3 (future), 10.20.39.255 (last).
   Usable = 1,024-5 = 1,019, from 10.20.36.4 to 10.20.39.254.
+Fixed: I got this wrong on my first try; the corrected answer and work are above. Key point: find the /22 block by rounding the third octet down to a multiple of 4 (37 -> 36), then subtract AWS's 5 reserved addresses from 1,024.
 
 Q14: VPC 10.84.0.0/16. Which can be subnets: a) 10.84.4.0/22 b) 10.84.6.0/23
      c) 10.84.5.0/23 d) 10.85.0.0/24? Overlaps?
@@ -126,6 +129,7 @@ Work:
   d) 10.85 is not 10.84, so it is outside the VPC.
   Overlap: b (6.0-7.255) is fully inside a (4.0-7.255), so a and b overlap
   and can't both exist in the same VPC.
+Fixed: I got this wrong on my first try; the corrected answer and work are above. Key point: check both that the subnet is inside the VPC and that it starts on a valid boundary (a /23 needs an even third octet), then compare ranges for overlap.
 
 Q15: Need at least 500 usable in AWS. Smallest subnet that works?
 Answer: /23 (512 total, 507 usable)
@@ -169,6 +173,7 @@ Work:
   Overlap check by 3rd-octet ranges: 1, 2, 3, 16-19, 20-23, 24-27,
     32-35, 36-39, 40-43. No range touches another, so nothing overlaps.
     A/B/C = the AZs in order, and 28-31 and 44-255 are left free for growth.
+Fixed: I got this wrong on my first try; the corrected answer and work are above. Key point: size each tier first (/24 for 200+ usable, /22 for 1,000+ usable), then place each /22 on a multiple-of-4 third octet and check every range for overlap.
 
 Q19: Route table: 10.20.0.0/16 local, 10.30.0.0/16 pcx-0abc, 0.0.0.0/0
      igw-0abc. Which route for a) 10.20.22.81 b) 10.30.4.4 c) 8.8.8.8
@@ -188,6 +193,7 @@ Work: Longest prefix match: list every route that contains the destination,
   for private ranges (and usually filter them), so the packet is dropped and
   never reaches 10.99.0.5. To reach a private network like that you need a
   specific route over peering, VPN, Direct Connect, or a Transit Gateway.
+Fixed: I got this wrong on my first try; the corrected answer and work are above. Key point: longest prefix match: the most specific matching route wins, and private (RFC 1918) addresses sent to the IGW are dropped on the internet.
 
 Q20: Office is 10.0.0.0/12. Which VPC CIDRs are safe: a) 10.20.0.0/16
      b) 10.8.0.0/16 c) 10.15.0.0/16 d) 10.16.0.0/12?
@@ -204,3 +210,4 @@ Work: 10.0.0.0/12 fixes the first 12 bits: 00001010 + the first 4 bits of the
   d) is a /12 too, so it covers 10.16.0.0 - 10.31.255.255 (fixed bits 0001),
   which starts right after the office range ends. No shared addresses.
   (My own VPC, 10.193.0.0/16: 193 = 1100 0001 -> 1100 != 0000 -> also safe.)
+Fixed: I got this wrong on my first try; the corrected answer and work are above. Key point: compare the first 4 bits of the second octet in binary; 0000 matches the office's 10.0.0.0/12 and means overlap.

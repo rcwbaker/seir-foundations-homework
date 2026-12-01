@@ -30,10 +30,14 @@
 
 ## EC2 instances — class lab in my VPC
 
+My VPC `vpc-042623eee14e52b2a` (10.193.0.0/16) had all **9 subnets** from my design: 3 public and 6 private. See [`lesson4_notes.md`](lesson4_notes.md) for the full subnet list.
+
 | Instance | Date (local) | Time zone | AZ | Public subnet (from my design) | Private IPv4 | VPC ID | Instance ID | Public IPv4 DNS | Screenshot | Terminated? |
 |----------|--------------|-----------|----|--------------------------------|--------------|--------|-------------|-----------------|------------|-------------|
-| A | 2026-11-26 | America/Chicago | us-east-1a | 10.193.1.0/24 | 10.193.1.132 | vpc-019b03236a38d3e55 | i-0358bd4cdb2719813 | ec2-3-234-143-39.compute-1.amazonaws.com | `screenshots/public_subnet_a.jpg` | Yes |
-| B | 2026-11-26 | America/Chicago | us-east-1b | 10.193.2.0/24 | 10.193.2.19 | vpc-019b03236a38d3e55 | i-085ac4451b1f6140e | ec2-44-204-29-207.compute-1.amazonaws.com | `screenshots/public_subnet_b.jpg` | Yes |
-| C | 2026-11-26 | America/Chicago | us-east-1c | 10.193.3.0/24 | 10.193.3.29 | vpc-019b03236a38d3e55 | i-07b0117c47a09351b | ec2-54-224-72-59.compute-1.amazonaws.com | `screenshots/public_subnet_c.jpg` | Yes |
+| A | 2026-12-01 | America/Chicago | us-east-1a | 10.193.1.0/24 | 10.193.1.195 | vpc-042623eee14e52b2a | i-05b9abddc84b73b9c | ec2-44-220-92-229.compute-1.amazonaws.com | [`public_subnet_a.jpg`](screenshots/public_subnet_a.jpg) | Yes |
+| B | 2026-12-01 | America/Chicago | us-east-1b | 10.193.2.0/24 | 10.193.2.198 | vpc-042623eee14e52b2a | i-03f3d8e6ec397cb3f | ec2-3-85-231-68.compute-1.amazonaws.com | [`public_subnet_b.jpg`](screenshots/public_subnet_b.jpg) | Yes |
+| C | 2026-12-01 | America/Chicago | us-east-1c | 10.193.3.0/24 | 10.193.3.219 | vpc-042623eee14e52b2a | i-0518c11c337a5dfe5 | ec2-98-88-70-75.compute-1.amazonaws.com | [`public_subnet_c.jpg`](screenshots/public_subnet_c.jpg) | Yes |
 
-Screenshots taken 2026-11-26 10:53 PM CT. All three instances were terminated afterwards. The VPC, IGW, route table, subnets, and security group were deleted, and a final check found 0 volumes, 0 Elastic IPs, and 0 NAT gateways left.
+Screenshots taken 2026-12-01 about 8:10 AM CT. All three instances were terminated afterwards. The security group, all 9 subnets, both route tables, the IGW, and the VPC were deleted. A final check found only the default VPC, with 0 instances, 0 volumes, 0 Elastic IPs, and 0 NAT gateways.
+
+An earlier run on 2026-11-26 used only the 3 public subnets. I rebuilt it on 2026-12-01 with all 9 subnets to match the assignment.

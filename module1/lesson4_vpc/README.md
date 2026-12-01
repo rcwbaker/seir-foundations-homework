@@ -11,11 +11,11 @@
 
 | Item | File | Done? |
 |------|------|-------|
-| Bahga section 2.6 | — | No |
-| `RFC_1918_Explanation.md` | — | No |
+| Bahga section 2.6 | — | Yes |
+| `RFC_1918_Explanation.md` | — | Yes |
 | Maarek SAA Section 27 (quiz: 23/23) | [`Maarek_Section27_quiz.jpg`](screenshots/Maarek_Section27_quiz.jpg) | Yes |
-| Subnet Mask - Explained video | — | No |
-| Professor Messer Network+ 1.6 and 1.7 | — | No |
+| Subnet Mask - Explained video | — | Yes |
+| Professor Messer Network+ 1.6 and 1.7 | — | Yes |
 | Network architecture | [`network_architecture_RonnieBaker.txt`](network_architecture_RonnieBaker.txt) | Yes |
 | Class EC2 lab in my VPC: port 80, one per public subnet | [`public_subnet_a.jpg`](screenshots/public_subnet_a.jpg), [`public_subnet_b.jpg`](screenshots/public_subnet_b.jpg), [`public_subnet_c.jpg`](screenshots/public_subnet_c.jpg) | Yes |
 | EC2 instance table (below) | in this README | Yes |

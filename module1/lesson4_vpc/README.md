@@ -24,7 +24,7 @@
 | Subnetting practice (20 questions) | [`subnetting_practice_RonnieBaker.txt`](subnetting_practice_RonnieBaker.txt) | Yes |
 
 - **Binary game high score:** 9,850 (Level 4)
-- **Subnetting first-try score:** _TBD_ / 20. **Question that took longest:** _TBD_
+- **Subnetting first-try score:** 13 / 20. **Question that took longest:** Q18 (full subnet architecture design: 3 public + 6 private subnets in 10.50.0.0/16)
 - **VPC CIDR and region:** 10.193.0.0/16, us-east-1
 - **Hardest part of the design:** The tricky part was keeping the address plan readable while still leaving room to grow. I used the third octet as a code (1–3 public, 11–13 app, 21–23 data, last digit = AZ), so any IP tells you its tier and AZ at a glance. The large unused gaps between tiers mean new subnets can be added later without renumbering.
 

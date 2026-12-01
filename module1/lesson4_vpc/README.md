@@ -13,7 +13,7 @@
 |------|------|-------|
 | Bahga section 2.6 | — | No |
 | `RFC_1918_Explanation.md` | — | No |
-| Maarek SAA Section 27 | `screenshots/Maarek_Section27_quiz.jpg` | No |
+| Maarek SAA Section 27 (quiz: 23/23) | [`Maarek_Section27_quiz.jpg`](screenshots/Maarek_Section27_quiz.jpg) | Yes |
 | Subnet Mask - Explained video | — | No |
 | Professor Messer Network+ 1.6 and 1.7 | — | No |
 | Network architecture | [`network_architecture_RonnieBaker.txt`](network_architecture_RonnieBaker.txt) | Yes |

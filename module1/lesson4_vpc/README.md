@@ -20,10 +20,10 @@
 | Class EC2 lab in my VPC: port 80, one per public subnet | [`public_subnet_a.jpg`](screenshots/public_subnet_a.jpg), [`public_subnet_b.jpg`](screenshots/public_subnet_b.jpg), [`public_subnet_c.jpg`](screenshots/public_subnet_c.jpg) | Yes |
 | EC2 instance table (below) | in this README | Yes |
 | Notes: how I put each EC2 in a different subnet | [`lesson4_notes.md`](lesson4_notes.md) | Yes |
-| Cisco Binary Game | `screenshots/binary_game_high_score.jpg` | No |
+| Cisco Binary Game | [`binary_game_high_score.jpg`](screenshots/binary_game_high_score.jpg) | Yes |
 | Subnetting practice (20 questions) | [`subnetting_practice_RonnieBaker.txt`](subnetting_practice_RonnieBaker.txt) | Yes |
 
-- **Binary game high score:** _TBD_
+- **Binary game high score:** 9,850 (Level 4)
 - **Subnetting first-try score:** _TBD_ / 20. **Question that took longest:** _TBD_
 - **VPC CIDR and region:** 10.193.0.0/16, us-east-1
 - **Hardest part of the design:** The tricky part was keeping the address plan readable while still leaving room to grow. I used the third octet as a code (1–3 public, 11–13 app, 21–23 data, last digit = AZ), so any IP tells you its tier and AZ at a glance. The large unused gaps between tiers mean new subnets can be added later without renumbering.

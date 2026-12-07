@@ -1,0 +1,173 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Home Network Detailed</title>
+<style>
+  body{margin:0;background:#fff;font-family:-apple-system,Helvetica,Arial,sans-serif;color:#1a1a1a}
+  .wrap{width:1800px;height:1150px;position:relative}
+  h1{font-size:30px;margin:22px 30px 2px}
+  .sub{margin:0 30px;color:#555;font-size:16px}
+  table{border-collapse:collapse;font-size:14px}
+  td,th{border:1px solid #bbb;padding:5px 8px;text-align:left;vertical-align:top}
+  th{background:#eef3f8}
+  .panel{position:absolute;left:1190px;top:95px;width:580px}
+  .panel h2{font-size:18px;margin:14px 0 6px}
+  .legend div{margin:3px 0;font-size:14px}
+</style></head><body><div class="wrap">
+<h1>Ronnie Baker — Home Network (Physical + Logical)</h1>
+<p class="sub">1-bedroom apartment · Spectrum (Charter) cable internet · discovered 2026-12-07 from the MacBook (ARP sweep of 192.168.8.0/24, traceroute, Bluetooth, router login page)</p>
+
+<svg width="1170" height="1040" style="position:absolute;left:10px;top:95px" font-size="14">
+  <defs>
+    <marker id="a" markerWidth="8" markerHeight="8" refX="4" refY="4"><circle cx="4" cy="4" r="3" fill="#2a9d3a"/></marker>
+  </defs>
+  <!-- outer walls -->
+  <rect x="20" y="10" width="1130" height="780" fill="#fafafa" stroke="#444" stroke-width="10"/>
+  <!-- interior walls -->
+  <line x1="640" y1="10" x2="640" y2="330" stroke="#444" stroke-width="7"/>
+  <line x1="640" y1="420" x2="640" y2="790" stroke="#444" stroke-width="7"/>
+  <line x1="640" y1="480" x2="1150" y2="480" stroke="#444" stroke-width="7"/>
+  <line x1="900" y1="480" x2="900" y2="790" stroke="#444" stroke-width="7"/>
+  <line x1="20" y1="520" x2="260" y2="520" stroke="#444" stroke-width="7"/>
+  <line x1="360" y1="520" x2="400" y2="520" stroke="#444" stroke-width="7"/>
+  <line x1="400" y1="520" x2="400" y2="790" stroke="#444" stroke-width="7"/>
+  <!-- door gap front -->
+  <line x1="480" y1="790" x2="580" y2="790" stroke="#fafafa" stroke-width="12"/>
+  <text x="490" y="815" fill="#666">front door</text>
+  <!-- room labels -->
+  <g fill="#9aa4ae" font-size="22" font-weight="600">
+    <text x="250" y="50">LIVING ROOM</text>
+    <text x="840" y="50">BEDROOM</text>
+    <text x="110" y="560">KITCHEN</text>
+    <text x="470" y="560">ENTRY / HALL</text>
+    <text x="720" y="520">BATHROOM</text>
+    <text x="960" y="520">CLOSET</text>
+  </g>
+
+  <!-- wall outlet / coax -->
+  <rect x="26" y="150" width="14" height="24" fill="#c47a1c"/>
+  <text x="46" y="140" fill="#c47a1c">coax wall jack</text>
+
+  <!-- Internet cloud outside -->
+  <g transform="translate(-10,0)">
+  </g>
+
+  <!-- links -->
+  <path d="M40 162 C 90 162, 100 200, 130 200" stroke="#1f4fd1" stroke-width="4" fill="none"/>
+  <text x="44" y="190" fill="#1f4fd1">RG-6 coax</text>
+  <line x1="200" y1="210" x2="330" y2="210" stroke="#111" stroke-width="4"/>
+  <text x="212" y="250" fill="#111">Cat5e</text><text x="212" y="266" fill="#111" font-size="12"></text>
+  <!-- wireless -->
+  <g stroke="#555" stroke-width="2.5" stroke-dasharray="3 5" fill="none">
+    <line x1="380" y1="230" x2="860" y2="250"/>   <!-- MacBook -->
+    <line x1="380" y1="230" x2="1010" y2="320"/>  <!-- Chewbacca laptop -->
+    <line x1="380" y1="230" x2="760" y2="380"/>   <!-- iPhone -->
+    <line x1="380" y1="230" x2="250" y2="420"/>   <!-- TV -->
+  </g>
+  <!-- bluetooth -->
+  <line x1="880" y1="270" x2="930" y2="370" stroke="#7b3fc4" stroke-width="3" stroke-dasharray="8 4"/>
+  <text x="850" y="345" fill="#7b3fc4">Bluetooth</text>
+
+  <!-- devices -->
+  <g>
+    <rect x="125" y="185" width="75" height="44" rx="6" fill="#dfe9f5" stroke="#2a5a8a" stroke-width="2"/>
+    <text x="133" y="212" font-weight="700">MODEM</text>
+    <text x="60" y="290">Spectrum cable modem</text>
+    <text x="60" y="307" fill="#b03030">(assumed — confirm model on label)</text>
+  </g>
+  <g>
+    <rect x="330" y="190" width="90" height="44" rx="6" fill="#d8f0dc" stroke="#2a7a3a" stroke-width="2"/>
+    <line x1="345" y1="190" x2="340" y2="168" stroke="#2a7a3a" stroke-width="3"/>
+    <line x1="405" y1="190" x2="410" y2="168" stroke="#2a7a3a" stroke-width="3"/>
+    <text x="340" y="217" font-weight="700">ROUTER</text>
+    <text x="300" y="120" font-weight="700">Medialink MLWR-AC1200R</text>
+    <text x="300" y="137">Wi-Fi AP + DHCP + NAT, 192.168.8.1/24</text>
+    <text x="300" y="154">WPA2-PSK · 2.4 GHz + 5 GHz</text>
+  </g>
+  <g>
+    <rect x="200" y="420" width="110" height="60" rx="4" fill="#222" />
+    <rect x="245" y="480" width="20" height="10" fill="#222"/>
+    <text x="214" y="456" fill="#fff" font-weight="700">TV</text>
+    <text x="150" y="410">Smart TV / streaming stick · Wi-Fi · DHCP</text>
+  </g>
+  <g>
+    <rect x="830" y="230" width="70" height="42" rx="4" fill="#e6e6e6" stroke="#555" stroke-width="2"/>
+    <rect x="818" y="272" width="94" height="8" rx="3" fill="#999"/>
+    <text x="740" y="190" font-weight="700">MacBook Air (M1) — desk</text>
+    <text x="700" y="210">Wi-Fi 5 GHz 802.11ac · 192.168.8.198</text>
+  </g>
+  <g>
+    <ellipse cx="930" cy="385" rx="12" ry="16" fill="#fff" stroke="#7b3fc4" stroke-width="3"/>
+    <ellipse cx="960" cy="385" rx="12" ry="16" fill="#fff" stroke="#7b3fc4" stroke-width="3"/>
+    <text x="905" y="425" font-weight="700">AirPods</text>
+    <text x="870" y="442">Bluetooth only, no IP</text>
+  </g>
+  <g>
+    <rect x="748" y="368" width="24" height="44" rx="5" fill="#333"/>
+    <text x="735" y="430" font-weight="700">iPhone</text>
+    <text x="690" y="447" font-size="13">Wi-Fi · DHCP</text><text x="690" y="463" font-size="13">(away during scan)</text>
+  </g>
+  <g>
+    <rect x="990" y="305" width="60" height="36" rx="4" fill="#efe2cf" stroke="#8a5a2a" stroke-width="2"/>
+    <rect x="980" y="341" width="80" height="7" rx="3" fill="#b08a5a"/>
+    <text x="975" y="370" font-weight="700">Chewbacca-Laptop</text>
+    <text x="975" y="387" font-size="13">household member</text><text x="975" y="403" font-size="13">(class joke) · Wi-Fi</text>
+  </g>
+
+  <!-- outside: ISP path -->
+  <g transform="translate(20,830)">
+    <text x="0" y="0" font-size="17" font-weight="700">Path to the Internet (traceroute to 1.1.1.1)</text>
+    <g font-size="14">
+      <rect x="0" y="15" width="200" height="50" rx="8" fill="#d8f0dc" stroke="#2a7a3a"/>
+      <text x="10" y="37">Hop 1: Home router</text><text x="10" y="55">192.168.8.1 (~3 ms)</text>
+      <line x1="200" y1="40" x2="240" y2="40" stroke="#333" stroke-width="2"/>
+      <rect x="240" y="15" width="250" height="50" rx="8" fill="#dfe9f5" stroke="#2a5a8a"/>
+      <text x="250" y="37">Hop 2: Spectrum / Charter (RRNY)</text><text x="250" y="55">172.100.100.1 (~16 ms)</text>
+      <line x1="490" y1="40" x2="530" y2="40" stroke="#333" stroke-width="2"/>
+      <rect x="530" y="15" width="250" height="50" rx="8" fill="#eee" stroke="#666"/>
+      <text x="540" y="37">Hop 3: Cogent backbone</text><text x="540" y="55">38.124.33.1 (~17 ms)</text>
+      <line x1="780" y1="40" x2="820" y2="40" stroke="#333" stroke-width="2"/>
+      <ellipse cx="900" cy="40" rx="80" ry="28" fill="#cfe6f7" stroke="#2a6a9a"/>
+      <text x="868" y="45">Internet</text>
+    </g>
+    <text x="0" y="100" fill="#555" font-size="13">The modem doesn't show up as a hop. That's normal for a cable modem in bridge mode: it passes traffic through without routing it.</text>
+  </g>
+</svg>
+
+<div class="panel">
+  <h2>Device inventory</h2>
+  <table>
+    <tr><th>Device</th><th>Link</th><th>Address</th><th>Status</th></tr>
+    <tr><td>Spectrum (Charter) ISP</td><td>coax (DOCSIS)</td><td>public, ISP-assigned</td><td>traceroute</td></tr>
+    <tr><td>Cable modem</td><td>coax in, Ethernet out</td><td>bridge, no LAN IP</td><td>assumed</td></tr>
+    <tr><td>Medialink MLWR-AC1200R</td><td>WAN Ethernet; Wi-Fi AP</td><td>192.168.8.1/24 (gateway, DHCP)</td><td>seen</td></tr>
+    <tr><td>MacBook Air M1</td><td>Wi-Fi 5 GHz, 802.11ac, WPA2</td><td>192.168.8.198 (DHCP)</td><td>seen</td></tr>
+    <tr><td>AirPods</td><td>Bluetooth to MacBook</td><td>none</td><td>paired</td></tr>
+    <tr><td>iPhone</td><td>Wi-Fi</td><td>DHCP</td><td>away during scan</td></tr>
+    <tr><td>Smart TV / streaming stick</td><td>Wi-Fi</td><td>DHCP</td><td>off during scan</td></tr>
+    <tr><td>Chewbacca-Laptop</td><td>Wi-Fi</td><td>DHCP</td><td>class joke</td></tr>
+  </table>
+
+  <h2>Addressing</h2>
+  <table>
+    <tr><td>LAN</td><td>192.168.8.0/24</td></tr>
+    <tr><td>Default gateway / DNS</td><td>192.168.8.1</td></tr>
+    <tr><td>Broadcast</td><td>192.168.8.255</td></tr>
+    <tr><td>Packet Tracer DHCP pool</td><td>192.168.8.100 – .149</td></tr>
+    <tr><td>Next hop beyond NAT</td><td>172.100.100.1 (Spectrum)</td></tr>
+  </table>
+
+  <h2>Legend</h2>
+  <div class="legend">
+    <div><span style="color:#1f4fd1;font-weight:700">━━</span> coax (RG-6), wall jack to modem</div>
+    <div><b>━━</b> Ethernet Cat5e straight-through, modem to router WAN</div>
+    <div><span style="color:#555;font-weight:700">┅┅</span> Wi-Fi (WPA2)</div>
+    <div><span style="color:#7b3fc4;font-weight:700">╍╍</span> Bluetooth</div>
+    <div><span style="color:#b03030">red text</span> = assumed, not yet confirmed</div>
+  </div>
+  <h2>Layers</h2>
+  <div class="legend">
+    <div><b>L1:</b> coax → copper Ethernet → 802.11ac radio / Bluetooth</div>
+    <div><b>L2:</b> Wi-Fi frames, MAC addresses (ARP table)</div>
+    <div><b>L3:</b> private 192.168.8.0/24, NAT to Spectrum public IP</div>
+  </div>
+</div>
+</div></body></html>

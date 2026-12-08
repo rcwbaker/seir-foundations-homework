@@ -32,12 +32,12 @@
 
 My VPC `vpc-042623eee14e52b2a` (10.193.0.0/16) had all **9 subnets** from my design: 3 public and 6 private. See [`lesson4_notes.md`](lesson4_notes.md) for the full subnet list.
 
-| Instance | Date (local) | Time zone | AZ | Public subnet (from my design) | Private IPv4 | VPC ID | Instance ID | Public IPv4 DNS | Screenshot | Terminated? |
-|----------|--------------|-----------|----|--------------------------------|--------------|--------|-------------|-----------------|------------|-------------|
-| A | 2026-12-01 | America/Chicago | us-east-1a | 10.193.1.0/24 | 10.193.1.195 | vpc-042623eee14e52b2a | i-05b9abddc84b73b9c | ec2-44-220-92-229.compute-1.amazonaws.com | [`public_subnet_a.jpg`](screenshots/public_subnet_a.jpg) | Yes |
-| B | 2026-12-01 | America/Chicago | us-east-1b | 10.193.2.0/24 | 10.193.2.198 | vpc-042623eee14e52b2a | i-03f3d8e6ec397cb3f | ec2-3-85-231-68.compute-1.amazonaws.com | [`public_subnet_b.jpg`](screenshots/public_subnet_b.jpg) | Yes |
-| C | 2026-12-01 | America/Chicago | us-east-1c | 10.193.3.0/24 | 10.193.3.219 | vpc-042623eee14e52b2a | i-0518c11c337a5dfe5 | ec2-98-88-70-75.compute-1.amazonaws.com | [`public_subnet_c.jpg`](screenshots/public_subnet_c.jpg) | Yes |
+| Instance | Date (local) | Time zone | AZ | Public subnet (from my design) | Public Host IP | VPC ID | Instance ID | Public IPv4 DNS | Screenshot | Terminated? |
+|----------|--------------|-----------|----|--------------------------------|----------------|--------|-------------|-----------------|------------|-------------|
+| A | 2026-12-01 | America/Chicago | us-east-1a | 10.193.1.0/24 | 44.220.92.229 | vpc-042623eee14e52b2a | i-05b9abddc84b73b9c | ec2-44-220-92-229.compute-1.amazonaws.com | [`public_subnet_a.jpg`](screenshots/public_subnet_a.jpg) | Yes |
+| B | 2026-12-01 | America/Chicago | us-east-1b | 10.193.2.0/24 | 3.85.231.68 | vpc-042623eee14e52b2a | i-03f3d8e6ec397cb3f | ec2-3-85-231-68.compute-1.amazonaws.com | [`public_subnet_b.jpg`](screenshots/public_subnet_b.jpg) | Yes |
+| C | 2026-12-01 | America/Chicago | us-east-1c | 10.193.3.0/24 | 98.88.70.75 | vpc-042623eee14e52b2a | i-0518c11c337a5dfe5 | ec2-98-88-70-75.compute-1.amazonaws.com | [`public_subnet_c.jpg`](screenshots/public_subnet_c.jpg) | Yes |
 
-Screenshots taken 2026-12-01 about 8:10 AM CT. All three instances were terminated afterwards. The security group, all 9 subnets, both route tables, the IGW, and the VPC were deleted. A final check found only the default VPC, with 0 instances, 0 volumes, 0 Elastic IPs, and 0 NAT gateways.
+Public Host IP is each instance's public IPv4 address (the column Theo asked to replace "Private IPv4", 2026-12-06). For reference, the private IPs were 10.193.1.195 (A), 10.193.2.198 (B) and 10.193.3.219 (C). Screenshots taken 2026-12-01 about 8:10 AM CT. All three instances were terminated afterwards. The security group, all 9 subnets, both route tables, the IGW, and the VPC were deleted. A final check found only the default VPC, with 0 instances, 0 volumes, 0 Elastic IPs, and 0 NAT gateways.
 
 An earlier run on 2026-11-26 used only the 3 public subnets. I rebuilt it on 2026-12-01 with all 9 subnets to match the assignment.

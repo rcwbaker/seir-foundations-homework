@@ -1,0 +1,29 @@
+$ terraform apply -auto-approve
+aws_vpc.ronnie_vpc: Refreshing state... [id=vpc-079e1a7113f3780ee]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  ~ update in-place
+
+Terraform will perform the following actions:
+
+  # aws_vpc.ronnie_vpc will be updated in-place
+  ~ resource "aws_vpc" "ronnie_vpc" {
+        id                                   = "vpc-079e1a7113f3780ee"
+      ~ tags                                 = {
+            "Lesson" = "SEIR Class 8 - Terraform Lab 2"
+          ~ "Name"   = "ronnie-vpc" -> "ronnie-vpc-renamed"
+            "Owner"  = "Ronnie Baker"
+        }
+      ~ tags_all                             = {
+          ~ "Name"   = "ronnie-vpc" -> "ronnie-vpc-renamed"
+            # (2 unchanged elements hidden)
+        }
+        # (18 unchanged attributes hidden)
+    }
+
+Plan: 0 to add, 1 to change, 0 to destroy.
+aws_vpc.ronnie_vpc: Modifying... [id=vpc-079e1a7113f3780ee]
+aws_vpc.ronnie_vpc: Modifications complete after 1s [id=vpc-079e1a7113f3780ee]
+
+Apply complete! Resources: 0 added, 1 changed, 0 destroyed.

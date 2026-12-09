@@ -1,0 +1,126 @@
+TERRAFORM INTERVIEW QUIZ — Ronnie Baker (SEIR Foundations Class 8, Week 9)
+==========================================================================
+
+Rules (from the Week 9 posting):
+- 12 questions: 3 easy, 6 medium, 3 hard. Hints on the medium and hard ones.
+- Work through it with your spotter and teammates, then write every answer in your own words (3-6 sentences).
+- Every answer lists: Worked with (names, or Solo), Sources (docs, videos, forums, AI chats with share link or exact prompt), and a Doc link (medium and hard answers).
+- An answer doesn't count with no names or sources, if it matches another student's word for word, or if it used an AI chat that isn't listed.
+
+Paste each question exactly as Theo posted it.
+
+----------------------------------------------------------------------
+EASY 1
+Question:
+Answer:
+Worked with:
+Sources:
+
+----------------------------------------------------------------------
+EASY 2
+Question:
+Answer:
+Worked with:
+Sources:
+
+----------------------------------------------------------------------
+EASY 3
+Question:
+Answer:
+Worked with:
+Sources:
+
+----------------------------------------------------------------------
+MEDIUM 1
+Question:
+Hint:
+Answer:
+Worked with:
+Sources:
+Doc link:
+
+----------------------------------------------------------------------
+MEDIUM 2
+Question:
+Hint:
+Answer:
+Worked with:
+Sources:
+Doc link:
+
+----------------------------------------------------------------------
+MEDIUM 3
+Question:
+Hint:
+Answer:
+Worked with:
+Sources:
+Doc link:
+
+----------------------------------------------------------------------
+MEDIUM 4
+Question:
+Hint:
+Answer:
+Worked with:
+Sources:
+Doc link:
+
+----------------------------------------------------------------------
+MEDIUM 5
+Question:
+Hint:
+Answer:
+Worked with:
+Sources:
+Doc link:
+
+----------------------------------------------------------------------
+MEDIUM 6
+Question:
+Hint:
+Answer:
+Worked with:
+Sources:
+Doc link:
+
+----------------------------------------------------------------------
+HARD 1
+Question:
+Hint:
+Answer:
+Worked with:
+Sources:
+Doc link:
+
+----------------------------------------------------------------------
+HARD 2
+Question:
+Hint:
+Answer:
+Worked with:
+Sources:
+Doc link:
+
+----------------------------------------------------------------------
+HARD 3
+Question:
+Hint:
+Answer:
+Worked with:
+Sources:
+Doc link:
+
+----------------------------------------------------------------------
+Useful docs (from the Week 9 posting):
+- What is Terraform:      https://developer.hashicorp.com/terraform/intro
+- State:                  https://developer.hashicorp.com/terraform/language/state
+- S3 backend:             https://developer.hashicorp.com/terraform/language/backend/s3
+- init (-migrate-state):  https://developer.hashicorp.com/terraform/cli/commands/init
+- plan / apply:           https://developer.hashicorp.com/terraform/cli/commands/plan
+- moved / refactoring:    https://developer.hashicorp.com/terraform/language/modules/develop/refactoring
+- Input variables:        https://developer.hashicorp.com/terraform/language/values/variables
+- Modules:                https://developer.hashicorp.com/terraform/language/block/module
+- Workspaces:             https://developer.hashicorp.com/terraform/cli/workspaces
+- AWS provider (aws_vpc): https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/vpc
+- NAT gateway pricing:    https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateway-pricing.html

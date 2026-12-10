@@ -15,13 +15,13 @@ Notes: [lesson4a_notes.md](lesson4a_notes.md) · Week 7: [module1/lesson4_vpc](.
 | Class 5 lab: network (17 added / 18 in state) | ✅ | `tf_network_apply.jpg`, `tf_network_console.jpg`, `network-plan-1796815062.txt` |
 | Class 5 lab: reviewed destroy (18), NAT + EIP gone, bucket kept | ✅ | `tf_destroy.jpg` |
 | BAM_8.1 (required): own VPC in `bam8_mine` | ✅ | `BAM_8.1.jpg` |
-| 21 runs (run01–run21, 10.193 → 10.213, max 7/day) | ⏳ Batches Dec 10, 11, 12 | `runs/runNN/` (table below) |
+| 21 runs (run01–run21, 10.193 → 10.213, max 7/day) | 🟡 Batch 1 ✅ Dec 10 (run01–07); batches 2–3 Dec 11, 12 | `runs/runNN/` (table below) |
 | Terraform interview quiz | ⏳ To answer | `terraform_interview_RonnieBaker.txt` |
 | Udemy TF Cert Sections 3–4, Udemy AWS TF Section 2 (videos 10–16) + 3 | ⏳ To watch/code along | `Udemy_TFCert_Sections3-4.jpg`, `Udemy_AWSTF_Sections2-3.jpg` |
 | Maarek SAA Sections 12 and 13 quizzes | ⏳ To take | `Maarek_Section12_quiz.jpg`, `Maarek_Section13_quiz.jpg` |
 | Week 7 BAM_7.1–7.7 (now required) | ⏳ Open | Week 7 folder; BAM_7.5 teardown ticket due **Dec 22, 2026** |
 | BAM_9.1, 9.6, 9.7 (extra credit) | ✅ | `BAM_9.1.jpg`, `BAM_9.6.jpg`, `BAM_9.7.jpg`, `BAM_9.7_destroy.jpg` |
-| BAM_9.2 (extra credit) | ⏳ Code ready (plans 24 to add) | `bam9/bam9.2_nat_per_az/` |
+| BAM_9.2 (extra credit) | ✅ Dec 10 | `BAM_9.2_apply.jpg`, `BAM_9.2_resource_map.jpg`, `BAM_9.2_destroy.jpg` |
 | BAM_9.3, 9.4, 9.5 (extra credit) | ⏳ Scripts written, not yet run | `bam9/bam9.3_run_lab/`, `bam9/bam9.4_change_control/`, `bam9/bam9.5_approval_gate/` |
 
 **Week 7:** already submitted in [module1/lesson4_vpc](../lesson4_vpc/) (VPC 10.193.0.0/16, 9 subnets, 3 EC2 instances serving port 80). Nothing changed there this week; the BAM_7.x extra credit is still open.
@@ -62,13 +62,13 @@ Separate `class5_21runs` folder, files 0–5 only, local state. Each plan must b
 
 | Run | CIDR | Date | Plan file | Plan | Destroy | Resource map |
 |---|---|---|---|---|---|---|
-| run01 | 10.193.0.0/16 | Dec 10 | | | | |
-| run02 | 10.194.0.0/16 | Dec 10 | | | | |
-| run03 | 10.195.0.0/16 | Dec 10 | | | | |
-| run04 | 10.196.0.0/16 | Dec 10 | | | | |
-| run05 | 10.197.0.0/16 | Dec 10 | | | | |
-| run06 | 10.198.0.0/16 | Dec 10 | | | | |
-| run07 | 10.199.0.0/16 | Dec 10 | | | | |
+| run01 | 10.193.0.0/16 | Dec 10 00:06 CST | [`tfplan-1796882763.txt`](runs/run01/tfplan-1796882763.txt) | 18 / 0 / 0 → **18 added** ([apply](runs/run01/run01_apply.jpg)) | **18 destroyed**, state empty ([destroy](runs/run01/run01_destroy.jpg)) | [map](runs/run01/run01_resource_map.jpg) |
+| run02 | 10.194.0.0/16 | Dec 10 00:16 CST | [`tfplan-1796883403.txt`](runs/run02/tfplan-1796883403.txt) | 18 / 0 / 0 → **18 added** ([apply](runs/run02/run02_apply.jpg)) | **18 destroyed**, state empty ([destroy](runs/run02/run02_destroy.jpg)) | [map](runs/run02/run02_resource_map.jpg) |
+| run03 | 10.195.0.0/16 | Dec 10 00:22 CST | [`tfplan-1796883743.txt`](runs/run03/tfplan-1796883743.txt) | 18 / 0 / 0 → **18 added** ([apply](runs/run03/run03_apply.jpg)) | **18 destroyed**, state empty ([destroy](runs/run03/run03_destroy.jpg)) | [map](runs/run03/run03_resource_map.jpg) |
+| run04 | 10.196.0.0/16 | Dec 10 00:27 CST | [`tfplan-1796884041.txt`](runs/run04/tfplan-1796884041.txt) | 18 / 0 / 0 → **18 added** ([apply](runs/run04/run04_apply.jpg)) | **18 destroyed**, state empty ([destroy](runs/run04/run04_destroy.jpg)) | [map](runs/run04/run04_resource_map.jpg) |
+| run05 | 10.197.0.0/16 | Dec 10 00:31 CST | [`tfplan-1796884311.txt`](runs/run05/tfplan-1796884311.txt) | 18 / 0 / 0 → **18 added** ([apply](runs/run05/run05_apply.jpg)) | **18 destroyed**, state empty ([destroy](runs/run05/run05_destroy.jpg)) | [map](runs/run05/run05_resource_map.jpg) |
+| run06 | 10.198.0.0/16 | Dec 10 00:36 CST | [`tfplan-1796884603.txt`](runs/run06/tfplan-1796884603.txt) | 18 / 0 / 0 → **18 added** ([apply](runs/run06/run06_apply.jpg)) | **18 destroyed**, state empty ([destroy](runs/run06/run06_destroy.jpg)) | [map](runs/run06/run06_resource_map.jpg) |
+| run07 | 10.199.0.0/16 | Dec 10 00:41 CST | [`tfplan-1796884886.txt`](runs/run07/tfplan-1796884886.txt) | 18 / 0 / 0 → **18 added** ([apply](runs/run07/run07_apply.jpg)) | **18 destroyed**, state empty ([destroy](runs/run07/run07_destroy.jpg)) | [map](runs/run07/run07_resource_map.jpg) |
 | run08 | 10.200.0.0/16 | Dec 11 | | | | |
 | run09 | 10.201.0.0/16 | Dec 11 | | | | |
 | run10 | 10.202.0.0/16 | Dec 11 | | | | |
@@ -89,7 +89,7 @@ Separate `class5_21runs` folder, files 0–5 only, local state. Each plan must b
 | BAM | What | Result | Evidence |
 |---|---|---|---|
 | 9.1 | Rename without destroying (`moved` block) | Rename alone: 1 to add, 1 to destroy → with `moved`: 0/0/0 → destroyed (1) | `BAM_9.1.jpg`, `bam9/bam9.1_moved/` |
-| 9.2 | One NAT per AZ | Code ready, plans 24 to add; build + Resource map with the run batches | `bam9/bam9.2_nat_per_az/` |
+| 9.2 | One NAT per AZ | Dec 10 00:46: **24 added** (3 EIPs, 3 NATs, a private route table per AZ); Resource map shows nat-eu-west-1a/1b/1c and 5 route tables; **24 destroyed**, state empty | `BAM_9.2_apply.jpg`, `BAM_9.2_resource_map.jpg`, `BAM_9.2_destroy.jpg`, `bam9/bam9.2_nat_per_az/` |
 | 9.3 | Automate the 21 runs with human gates + run_log.md | Script written | `bam9/bam9.3_run_lab/run_lab.sh` |
 | 9.4 | Change control in Jira | Script written; needs Jira API token | `bam9/bam9.4_change_control/tfplan_to_jira.py` |
 | 9.5 | Approval gate | Script written; needs Jira API token | `bam9/bam9.5_approval_gate/tf_apply_if_approved.py` |

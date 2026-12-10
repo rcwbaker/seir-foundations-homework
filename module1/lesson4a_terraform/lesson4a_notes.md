@@ -60,7 +60,7 @@ Renaming `aws_vpc.mine` to `aws_vpc.mine_renamed` alone planned **1 to add, 1 to
 
 ### BAM_9.2: one NAT per AZ (`bam9/bam9.2_nat_per_az`)
 
-Code is written and plans **24 to add** (VPC, 6 subnets, IGW, 3 EIPs, 3 NATs, 1 public route table, 3 private route tables, 6 associations) using `count` for the EIPs, NATs, private route tables and associations. Build, Resource map screenshot with 3 NATs, and the 24-destroy are scheduled with the console session for the run batches.
+Built Dec 10 at 00:46 CST: **24 added** (VPC, 6 subnets, IGW, 3 EIPs, 3 NATs, 1 public route table, 3 private route tables, 6 associations), using `count` for the EIPs, NATs, private route tables and associations. The Resource map shows nat-eu-west-1a, 1b and 1c, each private subnet routing through the NAT in its own AZ. Then **24 destroyed** and an empty state list.
 - Ireland NAT price: about **$0.048 per NAT-hour** plus **$0.048 per GB** processed.
 - 1 NAT ≈ 730 h × $0.048 ≈ **$35/month**; 3 NATs ≈ **$105/month**, before data charges.
 - Regional NAT Gateway: AWS's newer regional availability mode lets one NAT gateway resource cover the AZs of a VPC instead of one zonal NAT per AZ (check the current NAT gateway docs for pricing and limits before using it).

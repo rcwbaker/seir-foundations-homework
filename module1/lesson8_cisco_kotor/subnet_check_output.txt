@@ -1,0 +1,5 @@
+REPUBLIC-PC1  10.10.10.11     in 10.10.10.0/24: PASS (gateway 10.10.10.1)
+REPUBLIC-PC2  10.10.10.12     in 10.10.10.0/24: PASS (gateway 10.10.10.1)
+SITH-PC1      192.168.50.11   in 192.168.50.0/24: PASS (gateway 192.168.50.1)
+SITH-PC2      192.168.50.12   in 192.168.50.0/24: PASS (gateway 192.168.50.1)
+All hosts valid

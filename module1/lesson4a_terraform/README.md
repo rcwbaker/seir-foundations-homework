@@ -15,7 +15,7 @@ Notes: [lesson4a_notes.md](lesson4a_notes.md) · Week 7: [module1/lesson4_vpc](.
 | Class 5 lab: network (17 added / 18 in state) | ✅ | `tf_network_apply.jpg`, `tf_network_console.jpg`, `network-plan-1796815062.txt` |
 | Class 5 lab: reviewed destroy (18), NAT + EIP gone, bucket kept | ✅ | `tf_destroy.jpg` |
 | BAM_8.1 (required): own VPC in `bam8_mine` | ✅ | `BAM_8.1.jpg` |
-| 21 runs (run01–run21, 10.193 → 10.213, max 7/day) | 🟡 Batch 1 ✅ Dec 10 (run01–07); batch 2 ✅ Dec 11 (run08–14); batch 3 Dec 12 | `runs/runNN/` (table below) |
+| 21 runs (run01–run21, 10.193 → 10.213, max 7/day) | ✅ Batch 1 Dec 10 (run01–07); batch 2 Dec 11 (run08–14); batch 3 Dec 13 (run15–21) | `runs/runNN/` (table below) |
 | Terraform interview quiz | ⏳ To answer | `terraform_interview_RonnieBaker.txt` |
 | Udemy TF Cert Sections 3–4, Udemy AWS TF Section 2 (videos 10–16) + 3 | ⏳ To watch/code along | `Udemy_TFCert_Sections3-4.jpg`, `Udemy_AWSTF_Sections2-3.jpg` |
 | Maarek SAA Sections 12 and 13 quizzes | ⏳ To take | `Maarek_Section12_quiz.jpg`, `Maarek_Section13_quiz.jpg` |
@@ -58,7 +58,7 @@ No `-force-copy`, `-reconfigure`, `state push`, `import`, or state deletion was 
 
 ## Evidence: 21 runs
 
-Separate `class5_21runs` folder, files 0–5 only, local state. Each plan must be 18 to add, 0 to change, 0 to destroy; each destroy 18 destroyed. Max 7 runs per calendar day. Batch 2 was run with `run_one.sh` and a teardown watchdog. Its evidence is the terminal log for each run instead of screenshots, and no resource maps were captured.
+Separate `class5_21runs` folder, files 0–5 only, local state. Each plan must be 18 to add, 0 to change, 0 to destroy; each destroy 18 destroyed. Max 7 runs per calendar day. Batches 2 and 3 were run with `run_one.sh` and a teardown watchdog. Their evidence is the terminal log for each run instead of screenshots, and no resource maps were captured.
 
 | Run | CIDR | Date | Plan file | Plan | Destroy | Resource map |
 |---|---|---|---|---|---|---|
@@ -76,13 +76,13 @@ Separate `class5_21runs` folder, files 0–5 only, local state. Each plan must b
 | run12 | 10.204.0.0/16 | Dec 11 02:51 CST | [`tfplan-1796979072.txt`](runs/run12/tfplan-1796979072.txt) | 18 / 0 / 0 → **18 added**, `vpc-0f550d65b943828be` ([log](runs/run12/run12_apply_destroy.log)) | **18 destroyed**, state empty ([log](runs/run12/run12_apply_destroy.log)) | not captured |
 | run13 | 10.205.0.0/16 | Dec 11 02:54 CST | [`tfplan-1796979291.txt`](runs/run13/tfplan-1796979291.txt) | 18 / 0 / 0 → **18 added**, `vpc-03746b507962c119d` ([log](runs/run13/run13_apply_destroy.log)) | **18 destroyed**, state empty ([log](runs/run13/run13_apply_destroy.log)) | not captured |
 | run14 | 10.206.0.0/16 | Dec 11 02:58 CST | [`tfplan-1796979506.txt`](runs/run14/tfplan-1796979506.txt) | 18 / 0 / 0 → **18 added**, `vpc-0e7ea9384de42b1ea` ([log](runs/run14/run14_apply_destroy.log)) | **18 destroyed**, state empty ([log](runs/run14/run14_apply_destroy.log)) | not captured |
-| run15 | 10.207.0.0/16 | Dec 12 | | | | |
-| run16 | 10.208.0.0/16 | Dec 12 | | | | |
-| run17 | 10.209.0.0/16 | Dec 12 | | | | |
-| run18 | 10.210.0.0/16 | Dec 12 | | | | |
-| run19 | 10.211.0.0/16 | Dec 12 | | | | |
-| run20 | 10.212.0.0/16 | Dec 12 | | | | |
-| run21 | 10.213.0.0/16 | Dec 12 | | | | |
+| run15 | 10.207.0.0/16 | Dec 13 10:31 CST | [`tfplan-1797179519.txt`](runs/run15/tfplan-1797179519.txt) | 18 / 0 / 0 → **18 added**, `vpc-086e2f3bf7349ef65` ([log](runs/run15/run15_apply_destroy.log)) | **18 destroyed**, state empty ([log](runs/run15/run15_apply_destroy.log)) | not captured |
+| run16 | 10.208.0.0/16 | Dec 13 10:35 CST | [`tfplan-1797179734.txt`](runs/run16/tfplan-1797179734.txt) | 18 / 0 / 0 → **18 added**, `vpc-07d041d7789f499cd` ([log](runs/run16/run16_apply_destroy.log)) | **18 destroyed**, state empty ([log](runs/run16/run16_apply_destroy.log)) | not captured |
+| run17 | 10.209.0.0/16 | Dec 13 10:38 CST | [`tfplan-1797179929.txt`](runs/run17/tfplan-1797179929.txt) | 18 / 0 / 0 → **18 added**, `vpc-034acbe7201fd5871` ([log](runs/run17/run17_apply_destroy.log)) | **18 destroyed**, state empty ([log](runs/run17/run17_apply_destroy.log)) | not captured |
+| run18 | 10.210.0.0/16 | Dec 13 10:42 CST | [`tfplan-1797180158.txt`](runs/run18/tfplan-1797180158.txt) | 18 / 0 / 0 → **18 added**, `vpc-00d75f6cb76b57051` ([log](runs/run18/run18_apply_destroy.log)) | **18 destroyed**, state empty ([log](runs/run18/run18_apply_destroy.log)) | not captured |
+| run19 | 10.211.0.0/16 | Dec 13 10:46 CST | [`tfplan-1797180372.txt`](runs/run19/tfplan-1797180372.txt) | 18 / 0 / 0 → **18 added**, `vpc-017501514000d225c` ([log](runs/run19/run19_apply_destroy.log)) | **18 destroyed**, state empty ([log](runs/run19/run19_apply_destroy.log)) | not captured |
+| run20 | 10.212.0.0/16 | Dec 13 10:50 CST | [`tfplan-1797180608.txt`](runs/run20/tfplan-1797180608.txt) | 18 / 0 / 0 → **18 added**, `vpc-07f9808907e920d75` ([log](runs/run20/run20_apply_destroy.log)) | **18 destroyed**, state empty ([log](runs/run20/run20_apply_destroy.log)) | not captured |
+| run21 | 10.213.0.0/16 | Dec 13 10:53 CST | [`tfplan-1797180816.txt`](runs/run21/tfplan-1797180816.txt) | 18 / 0 / 0 → **18 added**, `vpc-05bff6d6f407cfa34` ([log](runs/run21/run21_apply_destroy.log)) | **18 destroyed**, state empty ([log](runs/run21/run21_apply_destroy.log)) | not captured |
 
 ## Evidence: "Be A Man" extra credit
 

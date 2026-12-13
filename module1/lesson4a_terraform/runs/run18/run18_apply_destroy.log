@@ -1,0 +1,7 @@
+ronnie | Sun Dec 13 10:42:38 CST 2026 | run18 | 10.210.0.0/16
+plan: add/change/destroy = 18 0 0  -> runs/run18/tfplan-1797180158.txt
+Apply complete! Resources: 18 added, 0 changed, 0 destroyed.
+id="vpc-00d75f6cb76b57051"
+destroy plan: add/change/destroy = 0 0 18
+Apply complete! Resources: 0 added, 0 changed, 18 destroyed.
+state list entries: 0

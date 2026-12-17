@@ -39,7 +39,7 @@ Done 2026-12-01: terminated all three instances, then deleted the security group
 
 ## BAM (Week 7 extra credit, now required in Week 9)
 
-Everything for BAM_7.x is in [`bam7/`](bam7/). Evidence screenshots go in `screenshots/BAM_7.N.jpg`. Every BAM screenshot was taken on my Mac (no EC2 instance, so no instance ID line). Each one shows `whoami && date` or the menu-bar clock.
+Everything for BAM_7.x is in [`bam7/`](bam7/). Evidence screenshots are in `screenshots/`: `BAM_7.1.jpg`, `BAM_7.2a.jpg`, `BAM_7.2b.jpg`, `BAM_7.3a.jpg` and `BAM_7.7.jpg` (taken 2026-12-17, 5:45–5:48 AM CST). The rest are still to come. Every BAM screenshot was taken on my Mac, with no EC2 instance, so there's no instance ID line. Each one shows the macOS menu-bar clock, and the terminal shots also show `whoami && date`.
 
 ### BAM_7.1: check my math with Python
 

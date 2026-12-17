@@ -1,0 +1,3 @@
+.env
+bam74_ids*.env
+__pycache__/

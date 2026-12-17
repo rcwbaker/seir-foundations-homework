@@ -36,3 +36,76 @@ What went wrong: Chrome's "always use secure connections" setting rewrote `http:
 Done 2026-12-01: terminated all three instances, then deleted the security group, all nine subnets, both route tables, the IGW (detached first), and the VPC. Leftover check: only the default VPC remains, with 0 instances, 0 EBS volumes, 0 Elastic IPs, and 0 NAT gateways.
 
 (An earlier 2026-11-26 run used only the three public subnets; it was also fully cleaned up.)
+
+## BAM (Week 7 extra credit, now required in Week 9)
+
+Everything for BAM_7.x is in [`bam7/`](bam7/). Evidence screenshots go in `screenshots/BAM_7.N.jpg`. Every BAM screenshot was taken on my Mac (no EC2 instance, so no instance ID line). Each one shows `whoami && date` or the menu-bar clock.
+
+### BAM_7.1: check my math with Python
+
+[`bam7/check_my_vpc.py`](bam7/check_my_vpc.py) holds my plan (10.193.0.0/16, 9 subnets). Theo's original values printed `PLAN OK` first, then mine did: 3 public, 6 private, 2,259 AWS-usable addresses.
+
+- **By hand first:** public-a 10.193.1.0/24 and private2-b 10.193.22.0/24 are both /24. A /24 means 24 network bits, so the mask is 255.255.255.0. That leaves 8 host bits, so 2^8 = 256 addresses, minus the 5 AWS reserves (.0, .1, .2, .3 and .255), which gives **251 usable**. The usable range runs .4–.254. The script printed exactly that for both, so neither of us was wrong.
+- **Break it on purpose:** I changed private2-c to `10.193.22.128/25`, which sits inside private2-b. The script printed:
+  `  - private2-b 10.193.22.0/24 OVERLAPS private2-c 10.193.22.128/25`
+  and `PLAN FAILED`. I then put it back to 10.193.23.0/24.
+
+### BAM_7.2: plan the build in Jira
+
+Space **SEIR-Net_RonnieBaker**, key **SN** (team-managed Scrum, Estimation = Story points), site rcwbaker.atlassian.net.
+
+| Key | Type | Summary | Story points |
+|-----|------|---------|--------------|
+| SN-1 | Epic | Build us-east-1 VPC (10.193.0.0/16) | — |
+| SN-2 | Story | As the public tier, I need 3 public subnets in 3 AZs with a route to the Internet Gateway so the web servers can be reached from the internet | 3 |
+| SN-3 | Story | As the application tier, I need 3 private subnets in 3 AZs so the app survives an AZ outage without being reachable from the internet | 3 |
+| SN-4 | Story | As the data tier, I need 3 private subnets in 3 AZs so the databases are isolated from the internet and from a single AZ failure | 3 |
+| SN-5 | Story | As the network owner, I need the shared VPC, Internet Gateway and route tables in place so every tier has a home and the right routes | 2 |
+| SN-6 | Task | [Shared] VPC ronnie-vpc — 10.193.0.0/16 — us-east-1 | 2 |
+| SN-7 | Task | [Shared] Internet Gateway ronnie-igw — attach to ronnie-vpc | 1 |
+| SN-8 | Task | [Public] Route table ronnie-public-rt — 0.0.0.0/0 -> IGW | 1 |
+| SN-9 | Task | [Private] Route table ronnie-private-rt — local only | 1 |
+| SN-10 | Task | [Public] Subnet ronnie-public-a — 10.193.1.0/24 — us-east-1a | 1 |
+| SN-11 | Task | [Public] Subnet ronnie-public-b — 10.193.2.0/24 — us-east-1b | 1 |
+| SN-12 | Task | [Public] Subnet ronnie-public-c — 10.193.3.0/24 — us-east-1c | 1 |
+| SN-13 | Task | [Private1] Subnet ronnie-private1-a — 10.193.11.0/24 — us-east-1a | 1 |
+| SN-14 | Task | [Private1] Subnet ronnie-private1-b — 10.193.12.0/24 — us-east-1b | 1 |
+| SN-15 | Task | [Private1] Subnet ronnie-private1-c — 10.193.13.0/24 — us-east-1c | 1 |
+| SN-16 | Task | [Private2] Subnet ronnie-private2-a — 10.193.21.0/24 — us-east-1a | 1 |
+| SN-17 | Task | [Private2] Subnet ronnie-private2-b — 10.193.22.0/24 — us-east-1b | 1 |
+| SN-18 | Task | [Private2] Subnet ronnie-private2-c — 10.193.23.0/24 — us-east-1c | 1 |
+| SN-19 | Task | CR: Build us-east-1 VPC 10.193.0.0/16 (label `change-request`, blocks SN-6) | 2 |
+| SN-20 | Task | Teardown: no lab VPCs left in my AWS account (label `teardown`, due 2026-12-22) | 1 |
+
+Every story and task has SN-1 as its parent. Every subnet task lists its CIDR, mask, AZ, total and usable addresses, route table and auto-assign setting.
+
+### BAM_7.3: change request, reviewed by a classmate
+
+- **CR key:** SN-19. It has all seven headings and the `change-request` label, and it blocks SN-6.
+- **Reviewer:** _(classmate name)_
+- **Their question and my answer:** _(to fill in after review)_
+- **The CR I reviewed:** _(classmate name, CR key, my question)_
+
+### BAM_7.4: finish the design, then roll it all back
+
+[`bam7/bam74_build.sh`](bam7/bam74_build.sh) builds in the CR's implementation order: VPC → IGW → both route tables → 3 public subnets → 6 private subnets. It saves every ID to `bam74_ids.env`. [`bam7/bam74_teardown.sh`](bam7/bam74_teardown.sh) runs the rollback plan: subnets → route tables → detach and delete the IGW → VPC. Then it lists the VPCs that are left. No NAT gateway and no Elastic IP, so nothing bills by the hour.
+
+- **Wrong or missing in the plan:** _(after the build)_. What I double-checked: every subnet CIDR against the AZ letter (last digit 1/2/3 = a/b/c), and that only ronnie-public-rt gets 0.0.0.0/0. Also that AWS won't delete a VPC while subnets, a non-default route table or an attached IGW still exist, which is why the teardown goes in that order.
+- **VPC ID:** _(after the build)_
+- **How I deleted it:** _(after the teardown)_
+
+### BAM_7.5: schedule the teardown in Jira
+
+Ticket **SN-20**. It has the `teardown` label, is due **2026-12-22** (12:00 PM Eastern, written in the description), and has 1 story point. [`bam7/teardown_check.sh`](bam7/teardown_check.sh) checks the DONE WHEN list in both regions I used. On 2026-12-17 at 05:36 CST it found 0 non-default VPCs, 0 balerica-vpc, 0 instances, 0 NAT gateways, 0 Elastic IPs and 0 EBS volumes in both us-east-1 and eu-west-1.
+
+### BAM_7.6: plan as code
+
+[`bam7/vpc_to_jira.py`](bam7/vpc_to_jira.py) sits next to `check_my_vpc.py`. Its target space is **SEIR-NetCode_RonnieBaker**, key **SNC**. The `--dry-run` prints 1 epic and 14 tasks: the VPC, the IGW, 3 route tables and 9 subnets.
+
+- **Hand-typed vs script:** the script creates **one route table per tier**: public, private1 and private2. My design (and SN-9) uses **one shared private route table** for both private tiers, since they have the same local-only route. The script also leaves the AZ out of every subnet task. So my hand-typed SN tasks match the real design more closely, while the script's numbers can't contain arithmetic mistakes.
+- **Where to add AZs:** in `build_items()`. For example, read the AZ from the subnet name's letter (`-a` → `us-east-1a`) and add it to the subnet task's summary and description.
+- **Why save `vpc-jira-import.json` after every ticket:** if the run stops halfway (network error, 4xx), the file still lists every key that was really created. The run-once guard then refuses to run again, so a rerun can't make duplicates, and I know exactly where it stopped.
+
+### BAM_7.7: runbook Steps 0–3
+
+I'm on the **macOS** row of the Step 0 table. Apple's `/bin/bash` is 3.2, which the runbook warns crashes the script with `bad substitution`. Homebrew Bash 5.3 (`/opt/homebrew/bin/bash`) is first on my PATH, so `bash --version` reports 5.3. I'll run the script as `/opt/homebrew/bin/bash create_balerica_vpc.sh`. I used AWS CLI 2.38.1, profile `seirfoundations` (IAM user AWSCLI). I downloaded the script with curl from the raw URL (3,490 bytes, first line `#!/usr/bin/env bash`), and `bash -n` passed with no output. No CRLF problems.

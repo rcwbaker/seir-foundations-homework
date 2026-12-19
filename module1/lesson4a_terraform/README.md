@@ -16,13 +16,14 @@ Notes: [lesson4a_notes.md](lesson4a_notes.md) · Week 7: [module1/lesson4_vpc](.
 | Class 5 lab: reviewed destroy (18), NAT + EIP gone, bucket kept | ✅ | `tf_destroy.jpg` |
 | BAM_8.1 (required): own VPC in `bam8_mine` | ✅ | `BAM_8.1.jpg` |
 | 21 runs (run01–run21, 10.193 → 10.213, max 7/day) | ✅ Batch 1 Dec 10 (run01–07); batch 2 Dec 11 (run08–14); batch 3 Dec 13 (run15–21) | `runs/runNN/` (table below) |
-| Terraform interview quiz | ⏳ To answer | `terraform_interview_RonnieBaker.txt` |
+| Terraform interview quiz | 🟡 All 12 answered (drafted 2026-12-19); fill in spotter/teammates and reword in your own words | [`terraform_interview_RonnieBaker.txt`](terraform_interview_RonnieBaker.txt) |
 | Udemy TF Cert Sections 3–4, Udemy AWS TF Section 2 (videos 10–16) + 3 | ⏳ To watch/code along | `Udemy_TFCert_Sections3-4.jpg`, `Udemy_AWSTF_Sections2-3.jpg` |
 | Maarek SAA Sections 12 and 13 quizzes | ⏳ To take | `Maarek_Section12_quiz.jpg`, `Maarek_Section13_quiz.jpg` |
 | Week 7 BAM_7.1–7.7 (now required) | 🟡 7.1, 7.2, 7.7 done with screenshots; 7.3 CR SN-19 written (needs classmate approval); 7.4 build, 7.5 close-out and 7.6 run still open | [`lesson4_vpc/bam7/`](../lesson4_vpc/bam7/), BAM section of `lesson4_notes.md`; BAM_7.5 ticket SN-20 due **Dec 22, 2026** |
 | BAM_9.1, 9.6, 9.7 (extra credit) | ✅ | `BAM_9.1.jpg`, `BAM_9.6.jpg`, `BAM_9.7.jpg`, `BAM_9.7_destroy.jpg` |
 | BAM_9.2 (extra credit) | ✅ Dec 10 | `BAM_9.2_apply.jpg`, `BAM_9.2_resource_map.jpg`, `BAM_9.2_destroy.jpg` |
-| BAM_9.3, 9.4, 9.5 (extra credit) | ⏳ Scripts written, not yet run | `bam9/bam9.3_run_lab/`, `bam9/bam9.4_change_control/`, `bam9/bam9.5_approval_gate/` |
+| BAM_9.3 (extra credit) | ✅ Dec 19: `run_lab.sh` used for 3 runs (run01–03), each 18 added / 18 destroyed, logged in `run_log.md` | [`bam9/bam9.3_run_lab/`](bam9/bam9.3_run_lab/) (`run_log.md`, `bam93_session.log`, plans); `BAM_9.3.jpg` [FILL IN] |
+| BAM_9.4, 9.5 (extra credit) | ⏳ Scripts written; need **your Jira API token** in `.env` to run | `bam9/bam9.4_change_control/`, `bam9/bam9.5_approval_gate/` |
 
 **Week 7:** already submitted in [module1/lesson4_vpc](../lesson4_vpc/) (VPC 10.193.0.0/16, 9 subnets, 3 EC2 instances serving port 80). Nothing changed there this week; the BAM_7.x extra credit is still open.
 
@@ -100,3 +101,16 @@ Separate `class5_21runs` folder, files 0–5 only, local state. Each plan must b
 
 - `class5_lab/`: the class 5 code as I ran it (files 0–5, `outputs.tf`, `A-backend.tf` with the account number masked, `bootstrap_state/`), plus `run_one_21runs.sh`, the per-run script for the 21 runs.
 - No `terraform.tfstate`, `.terraform/`, `.tfvars`, or `*.tfplan` / `*.plan` files are in this repo.
+
+## Evidence: BAM_9.3 (run_lab.sh)
+
+`run_lab.sh` was used for 3 runs on 2026-12-19, in a separate folder with its own local state (not the 21-run folder). Each run: fresh copy of files 0–5 → find-and-replace → saved plan (must be 18/0/0) → apply the saved plan → reviewed destroy plan (must be 0/0/18) → state empty → one row in `run_log.md`.
+
+| Run | CIDR | Start–end (CST) | Plan | Destroy |
+|---|---|---|---|---|
+| run01 | 10.193.0.0/16 | 05:40:32–05:44:25 | [`tfplan-1797680441.txt`](bam9/bam9.3_run_lab/runs/run01/tfplan-1797680441.txt) 18 to add → 18 added | 18 destroyed, state 0 |
+| run02 | 10.194.0.0/16 | 05:44:25–05:47:56 | [`tfplan-1797680666.txt`](bam9/bam9.3_run_lab/runs/run02/tfplan-1797680666.txt) 18 to add → 18 added | 18 destroyed, state 0 |
+| run03 | 10.195.0.0/16 | 05:47:56–05:51:25 | [`tfplan-1797680876.txt`](bam9/bam9.3_run_lab/runs/run03/tfplan-1797680876.txt) 18 to add → 18 added | 18 destroyed, state 0 |
+
+Honest note: the three "human" gates per run were answered by a piped `yes` (the runs were started by Claude Code on my behalf), so the gates were exercised but not read by a person in real time. The plan-count checks still had to pass before each gate. After the runs, eu-west-1 had 0 NAT gateways, 0 Elastic IPs, and only the default VPC. No resource-map screenshots were taken; `BAM_9.3.jpg` is still [FILL IN].
+

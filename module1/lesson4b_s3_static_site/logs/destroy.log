@@ -1,0 +1,10 @@
+$ pwd
+/Users/ronnie/Documents/TheoWAF/class8/SEIR_Foundations/AWS/Terraform/s3-static-site
+$ terraform plan -destroy -out=destroy.plan
+Plan: 0 to add, 0 to change, 10 to destroy.
+$ terraform apply destroy.plan
+
+Apply complete! Resources: 0 added, 0 changed, 10 destroyed.
+$ terraform state list | wc -l
+       0
+Sat Dec 19 05:44:42 CST 2026

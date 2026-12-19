@@ -1,1 +1,11 @@
-
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfplan
+*.plan
+.terraform.lock.hcl
+# secrets
+.env
+*.pem

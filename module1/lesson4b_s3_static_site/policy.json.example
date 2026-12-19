@@ -1,0 +1,1 @@
+{"Statement":[{"Action":"s3:GetObject","Effect":"Allow","Principal":"*","Resource":"arn:aws:s3:::seir-static-site-ronniebaker-3640565c/*","Sid":"PublicReadGetObject"}],"Version":"2012-10-17"}

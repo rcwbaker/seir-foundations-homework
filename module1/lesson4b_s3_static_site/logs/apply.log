@@ -1,0 +1,10 @@
+$ whoami && date
+ronnie
+Sat Dec 19 05:43:03 CST 2026
+$ terraform apply tfplan-1797680560.plan
+Apply complete! Resources: 10 added, 0 changed, 0 destroyed.
+
+Outputs:
+
+bucket_policy = "{\"Statement\":[{\"Action\":\"s3:GetObject\",\"Effect\":\"Allow\",\"Principal\":\"*\",\"Resource\":\"arn:aws:s3:::seir-static-site-ronniebaker-3640565c/*\",\"Sid\":\"PublicReadGetObject\"}],\"Version\":\"2012-10-17\"}"
+website_url = "http://seir-static-site-ronniebaker-3640565c.s3-website-us-west-2.amazonaws.com"

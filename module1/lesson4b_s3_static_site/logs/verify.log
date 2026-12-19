@@ -1,0 +1,34 @@
+$ curl -s -o /dev/null -w '%{http_code} %{content_type}' http://seir-static-site-ronniebaker-3640565c.s3-website-us-west-2.amazonaws.com/
+/                200 text/html
+/styles.css      200 text/css
+/main.js         200 text/javascript
+/img.png         200 image/png
+/error.html      200 text/html
+/DOES-NOT-EXIST  404 text/html
+--- body of /DOES-NOT-EXIST:
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 — Page Not Found</title>
+
+  <!-- Leading "/" ensures the CSS loads even on deep broken URLs like /foo/bar -->
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="page-frame">
+    <header class="site-header">
+      <h1>404 — Not Found</h1>
+      <a href="/" class="btn" style="text-decoration: none;">Back to Home</a>
+    </header>
+
+    <main>
+      <p class="intro">
+        The page you requested doesn't exist or has been moved.
+$ aws s3 ls
+2026-12-19 05:43:13        656 error.html
+2026-12-19 05:43:13     695438 img.png
+2026-12-19 05:43:13       1359 index.html
+2026-12-19 05:43:13        719 main.js
+2026-12-19 05:43:12       2218 styles.css

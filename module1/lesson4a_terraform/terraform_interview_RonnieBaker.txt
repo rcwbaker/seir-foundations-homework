@@ -1,126 +1,253 @@
 TERRAFORM INTERVIEW QUIZ — Ronnie Baker (SEIR Foundations Class 8, Week 9)
 ==========================================================================
+Spotter: [FILL IN: spotter's full name]
+Teammates I worked with this week: [FILL IN: names, or "Solo"]
 
-Rules (from the Week 9 posting):
-- 12 questions: 3 easy, 6 medium, 3 hard. Hints on the medium and hard ones.
-- Work through it with your spotter and teammates, then write every answer in your own words (3-6 sentences).
-- Every answer lists: Worked with (names, or Solo), Sources (docs, videos, forums, AI chats with share link or exact prompt), and a Doc link (medium and hard answers).
-- An answer doesn't count with no names or sources, if it matches another student's word for word, or if it used an AI chat that isn't listed.
+Rules (from the Week 9 posting, Section 11):
+- 12 questions: 3 easy, 6 medium, 3 hard, answered in my own words (3-6 sentences).
+- Every answer lists Worked with + Sources; medium and hard answers also list a Doc link.
+- AI chats must be listed in Sources (share link or the exact prompt + tool name).
 
-Paste each question exactly as Theo posted it.
+NOTE TO SELF BEFORE SUBMITTING: these answers were drafted with Claude (Claude Code)
+from my own lab files and logs. Re-read every answer, change the wording so it is how
+I would say it out loud, and fill in every [FILL IN] line. The AI source is listed on
+every question, as the rules require.
 
 ----------------------------------------------------------------------
-EASY 1
-Question:
+Q1 (EASY). What is infrastructure as code, and what problem does Terraform solve
+that clicking in the AWS console doesn't?
+
 Answer:
-Worked with:
-Sources:
+Infrastructure as code means the network and servers are described in text files that
+live in Git, instead of being built by hand in a web console. Terraform reads those
+.tf files, compares them with what already exists, and makes AWS match the code. The
+console can't give you a repeatable record: if I click a VPC together, nobody can see
+exactly what I did, review it before it happens, or rebuild it the same way tomorrow.
+With Terraform I deployed the same 18-resource class network 21 times with only the
+name and CIDR changing, and every run was identical. The code is also reviewable like
+any other code, so a teammate can catch a mistake before it reaches AWS.
+Worked with: [FILL IN or "Solo"]
+Sources: HashiCorp, "What is Terraform?" (https://developer.hashicorp.com/terraform/intro);
+Fireship, "Terraform in 100 Seconds"; my 21 runs in runs/run01-run21;
+AI: Claude (Claude Code), prompt "Draft answers to the 12 Week 9 Terraform interview
+questions from my lab files", 2026-12-19.
 
 ----------------------------------------------------------------------
-EASY 2
-Question:
+Q2 (EASY). Walk me through IPAD: what do terraform init, plan, apply, and destroy
+each do? Which of them change real infrastructure?
+
 Answer:
-Worked with:
-Sources:
+init prepares the folder: it downloads the provider (hashicorp/aws) into .terraform/
+and connects to the backend where state lives, so it is the first step and is needed
+again after adding a backend or provider. plan compares my code with the state and
+with AWS and prints what it would create, change or destroy, without touching
+anything. apply carries out the plan (or a saved plan file) and updates the state.
+destroy removes everything that this state tracks. Only apply and destroy change real
+infrastructure; init and plan are read-only as far as AWS resources go.
+Worked with: [FILL IN or "Solo"]
+Sources: Terraform CLI docs for init/plan/apply/destroy
+(https://developer.hashicorp.com/terraform/cli/commands); Week 9 homework, IPAD
+section; AI: Claude (Claude Code), same prompt as Q1.
 
 ----------------------------------------------------------------------
-EASY 3
-Question:
+Q3 (EASY). What is a provider? Where is it configured in the class 5 files, and what
+does version = "~> 3.0" mean?
+
 Answer:
-Worked with:
-Sources:
+A provider is a plugin that teaches Terraform how to talk to one platform's API, in
+our case AWS. In class 5 it is configured in 0-Auth.tf: the terraform block's
+required_providers asks for source "hashicorp/aws", and the provider "aws" block sets
+region = "eu-west-1". The constraint "~> 3.0" is the pessimistic operator: it allows
+any 3.x release (3.0, 3.76, ...) but never 4.0, because a major version can break
+existing code. When I ran init it picked hashicorp/aws v3.76.1, the newest 3.x.
+Worked with: [FILL IN or "Solo"]
+Sources: Terraform docs, "Version constraints"
+(https://developer.hashicorp.com/terraform/language/expressions/version-constraints);
+my class5/0-Auth.tf and the init output; AI: Claude (Claude Code), same prompt as Q1.
 
 ----------------------------------------------------------------------
-MEDIUM 1
-Question:
-Hint:
+Q4 (MEDIUM). What is Terraform state? What's in it, and why must it never go in a
+public Git repo?
+
 Answer:
-Worked with:
-Sources:
-Doc link:
+State is Terraform's record of what it built: a JSON file that maps each resource
+address in my code (like aws_vpc.app1) to the real object in AWS (like a vpc- ID),
+along with all of that object's attributes. On the next plan Terraform reads state to
+know what already exists; if the state disappeared it would think nothing exists and
+try to build everything again on top of what is still running. State can hold
+sensitive data, such as account numbers, ARNs, IP addresses, and sometimes passwords
+or keys in plain text, so an attacker could map my whole environment from it. That is
+why my .gitignore excludes terraform.tfstate, backups, .terraform/, .tfvars and plan
+files, and why the class moved state to an encrypted, versioned S3 bucket.
+Worked with: [FILL IN or "Solo"]
+Sources: Terraform docs, "State" (https://developer.hashicorp.com/terraform/language/state);
+"Sensitive data in state"
+(https://developer.hashicorp.com/terraform/language/state/sensitive-data);
+AI: Claude (Claude Code), same prompt as Q1.
+Doc link: https://developer.hashicorp.com/terraform/language/state
 
 ----------------------------------------------------------------------
-MEDIUM 2
-Question:
-Hint:
+Q5 (MEDIUM). Why move state to a remote backend like S3? What do bucket versioning
+and use_lockfile each protect you from?
+
 Answer:
-Worked with:
-Sources:
-Doc link:
+A local state file lives on one laptop, so the team can't share it and it is lost if
+the laptop is. An S3 backend puts state in one shared, encrypted place that everyone
+and every pipeline uses. use_lockfile = true (in my A-backend.tf) makes Terraform
+write a lock object next to the state while it runs, so two people can't apply at the
+same time and corrupt the file. Bucket versioning keeps every earlier copy of the
+state, so a bad write or an accidental delete can be rolled back to the previous
+version. In my bootstrap the bucket got versioning, a public access block and AES256
+encryption before I migrated state into it with init -migrate-state.
+Worked with: [FILL IN or "Solo"]
+Sources: Terraform docs, "Backend type: s3"
+(https://developer.hashicorp.com/terraform/language/backend/s3); AWS docs, "Using
+versioning in S3 buckets"; my class5/A-backend.tf and bootstrap_state/;
+AI: Claude (Claude Code), same prompt as Q1.
+Doc link: https://developer.hashicorp.com/terraform/language/backend/s3
 
 ----------------------------------------------------------------------
-MEDIUM 3
-Question:
-Hint:
+Q6 (MEDIUM). You rename aws_vpc.app1 to aws_vpc.run01 and run terraform plan. What
+does the plan show, and why? How could you rename it without destroying anything?
+
 Answer:
-Worked with:
-Sources:
-Doc link:
+The plan shows aws_vpc.app1 to destroy and aws_vpc.run01 to create, because a
+resource's address in the code is its identity in state. Terraform sees an address in
+state that is no longer in the code (so it must go) and a new address with nothing in
+state (so it must be built). In a real environment that would replace the VPC and
+everything inside it. The fix is a moved block, moved { from = aws_vpc.app1, to =
+aws_vpc.run01 }, which tells Terraform it is the same object under a new name. I did
+this in BAM_9.1: the plan went from 1 to destroy to 0 to destroy once the moved block
+was in place. (terraform state mv does the same thing from the command line, but the
+moved block is reviewable in code.)
+Worked with: [FILL IN or "Solo"]
+Sources: Terraform docs, "Refactoring" / moved block
+(https://developer.hashicorp.com/terraform/language/modules/develop/refactoring);
+my BAM_9.1 (bam9/bam9.1_moved/moved.tf); AI: Claude (Claude Code), same prompt as Q1.
+Doc link: https://developer.hashicorp.com/terraform/language/moved
 
 ----------------------------------------------------------------------
-MEDIUM 4
-Question:
-Hint:
+Q7 (MEDIUM). How does Terraform know to create the VPC before the subnets? Why does
+4-NAT.tf still need depends_on?
+
 Answer:
-Worked with:
-Sources:
-Doc link:
+Each subnet block says vpc_id = aws_vpc.app1.id, and that reference is an implicit
+dependency: Terraform builds a graph and won't create the subnet until the VPC exists
+and has an ID. The NAT gateway only references the Elastic IP and the public subnet,
+so nothing in its arguments points at the Internet Gateway. But a public NAT gateway
+can't work until the VPC has an IGW attached, so 4-NAT.tf adds depends_on =
+[aws_internet_gateway.igw] to make that hidden dependency explicit. Without it
+Terraform could create the NAT in parallel with the IGW and the NAT could fail or come
+up without a route out.
+Worked with: [FILL IN or "Solo"]
+Sources: Terraform docs, "depends_on"
+(https://developer.hashicorp.com/terraform/language/meta-arguments/depends_on);
+AWS provider docs, aws_nat_gateway; my class5/4-NAT.tf;
+AI: Claude (Claude Code), same prompt as Q1.
+Doc link: https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/nat_gateway
 
 ----------------------------------------------------------------------
-MEDIUM 5
-Question:
-Hint:
+Q8 (MEDIUM). What's the difference between terraform plan + terraform apply, and
+terraform plan -out=FILE + terraform apply FILE? Why does change control (BAM_9.4)
+depend on the second way?
+
 Answer:
-Worked with:
-Sources:
-Doc link:
+Plain apply makes a brand-new plan at apply time, so what runs could differ from the
+plan someone reviewed earlier if the code, the state or AWS changed in between.
+plan -out=FILE saves the exact plan, and apply FILE executes exactly that plan with
+no re-planning; if the state changed since, Terraform refuses the stale plan. Change
+control needs the second way because the approver signs off on one specific plan, and
+the apply has to be that plan byte for byte. In BAM_9.4/9.5 the saved plan text is
+attached to the Jira ticket, and the approval gate only applies if the ticket is
+Approved and the attached plan matches.
+Worked with: [FILL IN or "Solo"]
+Sources: Terraform docs, "terraform plan -out"
+(https://developer.hashicorp.com/terraform/cli/commands/plan#out-filename) and
+"terraform apply" saved plan mode; my run_lab.sh (applies the saved plan);
+AI: Claude (Claude Code), same prompt as Q1.
+Doc link: https://developer.hashicorp.com/terraform/cli/commands/apply
 
 ----------------------------------------------------------------------
-MEDIUM 6
-Question:
-Hint:
+Q9 (MEDIUM). A teammate changes a route table in the console. What will your next
+terraform plan show? What is that called, and how should the team handle it?
+
 Answer:
-Worked with:
-Sources:
-Doc link:
+The next plan refreshes from AWS, notices the route table no longer matches the code,
+and shows an update (~) to put it back the way the code says. That gap between real
+infrastructure and the code is called drift. The team should treat the code as the
+source of truth: if the console change was a mistake, applying the plan reverts it;
+if it was a real fix, it should be written into the .tf files, reviewed, and applied
+so code and AWS agree again. terraform plan -refresh-only can show the drift on its own
+without proposing changes, and scheduled drift checks catch it early.
+Worked with: [FILL IN or "Solo"]
+Sources: Terraform tutorial, "Manage resource drift"
+(https://developer.hashicorp.com/terraform/tutorials/state/resource-drift);
+AI: Claude (Claude Code), same prompt as Q1.
+Doc link: https://developer.hashicorp.com/terraform/tutorials/state/resource-drift
 
 ----------------------------------------------------------------------
-HARD 1
-Question:
-Hint:
+Q10 (HARD). Design: same network for dev, staging and prod without copy-pasting files
+three times. Compare at least two approaches and their trade-offs.
+
 Answer:
-Worked with:
-Sources:
-Doc link:
+The base is a module: I put files 1-5 into modules/network (as in BAM_9.7) with input
+variables like name and CIDR (as in BAM_9.6), so the network is written once. Approach
+1 is one folder per environment (envs/dev, envs/staging, envs/prod), each calling the
+module with its own values and its own backend key. Each environment has separate state
+and can pin a different module version, so a mistake in dev can't touch prod, at the cost
+of a little repeated wiring. Approach 2 is workspaces: one folder, with terraform workspace
+select dev/prod switching between separate state files under the same backend. That is
+less code, but it is easy to apply to the wrong workspace, and every environment must use
+the same code and the same credentials. For dev/staging/prod with different accounts or
+approvals I'd choose folders plus a shared module, and keep workspaces for short-lived
+copies of the same environment.
+Worked with: [FILL IN or "Solo"]
+Sources: Terraform docs, "Modules"
+(https://developer.hashicorp.com/terraform/language/modules), "Workspaces"
+(https://developer.hashicorp.com/terraform/language/state/workspaces), "Input
+variables"; Gruntwork, "How to manage multiple environments with Terraform";
+my BAM_9.6 and BAM_9.7; AI: Claude (Claude Code), same prompt as Q1.
+Doc link: https://developer.hashicorp.com/terraform/language/state/workspaces
 
 ----------------------------------------------------------------------
-HARD 2
-Question:
-Hint:
+Q11 (HARD). Resilience vs. cost: the class network has one NAT gateway, in eu-west-1a.
+What happens to the private subnets in 1b and 1c if 1a fails? How would you change
+the Terraform, what would the plan show, and what would it cost?
+
 Answer:
-Worked with:
-Sources:
-Doc link:
+All three private subnets route 0.0.0.0/0 through the single NAT in eu-west-1a, so if
+1a fails, the private subnets in 1b and 1c lose outbound internet access even though
+their own AZs are healthy. The fix (my BAM_9.2) is one NAT per AZ: count = 3 on
+aws_eip and aws_nat_gateway, one NAT in each public subnet, and three private route
+tables, each sending its AZ's private subnet to its own NAT. The plan went from 18 to
+24 to add, and the Resource map showed 3 NAT gateways. At about $0.048 per NAT-hour in
+Ireland, that is roughly $35 a month for one NAT versus about $105 for three, plus
+$0.048 per GB processed (and one NAT per AZ also removes cross-AZ data charges). The
+new Regional NAT Gateway is another option to compare.
+Worked with: [FILL IN or "Solo"]
+Sources: AWS docs, "NAT gateways"
+(https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html); AWS VPC pricing
+page (eu-west-1); Terraform docs, "count"; my BAM_9.2 (bam9/bam9.2_nat_per_az);
+AI: Claude (Claude Code), same prompt as Q1.
+Doc link: https://developer.hashicorp.com/terraform/language/meta-arguments/count
 
 ----------------------------------------------------------------------
-HARD 3
-Question:
-Hint:
+Q12 (HARD). Incident: terraform apply fails halfway — the NAT gateway was created, but
+the route tables weren't. What state is your infrastructure in? What do you do next,
+and what must you never do?
+
 Answer:
-Worked with:
-Sources:
-Doc link:
-
-----------------------------------------------------------------------
-Useful docs (from the Week 9 posting):
-- What is Terraform:      https://developer.hashicorp.com/terraform/intro
-- State:                  https://developer.hashicorp.com/terraform/language/state
-- S3 backend:             https://developer.hashicorp.com/terraform/language/backend/s3
-- init (-migrate-state):  https://developer.hashicorp.com/terraform/cli/commands/init
-- plan / apply:           https://developer.hashicorp.com/terraform/cli/commands/plan
-- moved / refactoring:    https://developer.hashicorp.com/terraform/language/modules/develop/refactoring
-- Input variables:        https://developer.hashicorp.com/terraform/language/values/variables
-- Modules:                https://developer.hashicorp.com/terraform/language/block/module
-- Workspaces:             https://developer.hashicorp.com/terraform/cli/workspaces
-- AWS provider (aws_vpc): https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/vpc
-- NAT gateway pricing:    https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateway-pricing.html
+Terraform is not all-or-nothing: whatever it finished creating, like the NAT gateway
+and its Elastic IP, is real in AWS and recorded in state, and the route tables
+simply don't exist yet. That is a partial apply, and the NAT is already billing by
+the hour. Next I stop, keep the full error and the state, read the error to find the
+cause (a permission, quota, or a bad reference), fix it in code, and run terraform plan
+again. The plan should show only the missing route tables to add, and I apply that
+reviewed plan, or run a reviewed destroy if the change is being abandoned. I must
+never delete or hand-edit the state file to "start fresh", because Terraform would
+forget the NAT and EIP and try to build them again while the old ones keep billing.
+Worked with: [FILL IN or "Solo"]
+Sources: Week 9 homework Section 2.4 ("Something just broke"); Terraform docs,
+"State" and "terraform plan"; HashiCorp Discuss, "Remote state file accidental
+deletion"; AI: Claude (Claude Code), same prompt as Q1.
+Doc link: https://developer.hashicorp.com/terraform/cli/commands/plan

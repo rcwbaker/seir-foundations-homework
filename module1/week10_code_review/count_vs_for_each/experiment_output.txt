@@ -1,0 +1,13 @@
+$ terraform init && terraform apply -auto-approve   (3 subnets)
+Apply complete! Resources: 6 added, 0 changed, 0 destroyed.
+
+$ terraform plan -var 'subnets=["public-a","public-c"]'   (remove the MIDDLE one)
+  # terraform_data.subnet_count[1] will be updated in-place
+  # terraform_data.subnet_count[2] will be destroyed
+  # (because index [2] is out of range for count)
+  # terraform_data.subnet_each["public-b"] will be destroyed
+  # (because key ["public-b"] is not in for_each map)
+Plan: 0 to add, 1 to change, 2 to destroy.
+
+$ terraform destroy -auto-approve
+Destroy complete! Resources: 6 destroyed.

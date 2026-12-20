@@ -67,7 +67,9 @@ Built Dec 10 at 00:46 CST: **24 added** (VPC, 6 subnets, IGW, 3 EIPs, 3 NATs, 1 
 
 ### BAM_9.3: automate the 21 runs (`bam9/bam9.3_run_lab/run_lab.sh`)
 
-Script written: it does the find-and-replace, saves the plan text, and stops at a human gate (type `yes`) before apply, after the screenshot, and before the reviewed destroy. It refuses plans that aren't exactly 18 to add / 18 to destroy, prints `pwd` before every destroy, appends a row to `run_log.md`, and blocks an 8th run on the same calendar day.
+Script written: it does the find-and-replace, saves the plan text, and stops at a human gate before apply (type the run name, e.g. `run08`), after the screenshot, and before the reviewed destroy (type `yes`). It refuses plans that aren't exactly 18 to add / 18 to destroy, prints `pwd` before every destroy, appends a row to `run_log.md` (my added feature), prints that row, and ends with `Run NN complete`. It blocks an 8th run on the same calendar day.
+
+**Why not `-auto-approve`?** It would make all 21 runs fast and unattended, but then nobody reads the plan before it runs. One thing that could go wrong: the find-and-replace misses a file (or the template changes), so a plan quietly says something other than 18 to add, for example replacing or destroying a resource. With `-auto-approve` that change is applied before anyone sees it, and the NAT gateways bill by the hour if a destroy then fails unattended. Making me type the run name before apply also stops a stray `yes` (from muscle memory or a pipe) from applying the wrong run.
 
 ### BAM_9.4 and 9.5: change control and approval gate in Jira
 

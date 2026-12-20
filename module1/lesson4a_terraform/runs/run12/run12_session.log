@@ -1,0 +1,118 @@
+== run12  CIDR 10.204.0.0/16  (4 runs logged today)
+ronnie
+Sun Dec 20 07:34:25 CST 2026
+  cidr_block = "10.204.0.0/16"
+Plan saved: runs/run12/tfplan-1797773665.txt  -> add/change/destroy = 18 0 0
+
+GATE: Plan says 18 to add, 0 to change, 0 to destroy for run12.
+Type run12 to apply (anything else stops): run12
+aws_eip.nat: Creating...
+aws_vpc.run12: Creating...
+aws_eip.nat: Creation complete after 2s [id=eipalloc-01c3f735612cc808b]
+aws_vpc.run12: Creation complete after 6s [id=vpc-03f00f0a80f2e7194]
+aws_subnet.private-eu-west-1c: Creating...
+aws_subnet.public-eu-west-1b: Creating...
+aws_internet_gateway.igw: Creating...
+aws_subnet.public-eu-west-1a: Creating...
+aws_subnet.private-eu-west-1a: Creating...
+aws_subnet.public-eu-west-1c: Creating...
+aws_subnet.private-eu-west-1b: Creating...
+aws_internet_gateway.igw: Creation complete after 2s [id=igw-02448d550ff4235de]
+aws_route_table.public: Creating...
+aws_subnet.private-eu-west-1a: Creation complete after 5s [id=subnet-07f444aecbf1db4fa]
+aws_subnet.private-eu-west-1c: Creation complete after 5s [id=subnet-0ad7beee2fd6d3fd0]
+aws_subnet.private-eu-west-1b: Creation complete after 5s [id=subnet-0782b656661efbea0]
+aws_route_table.public: Creation complete after 4s [id=rtb-071a62415bbc03d12]
+aws_subnet.public-eu-west-1c: Still creating... [00m10s elapsed]
+aws_subnet.public-eu-west-1a: Still creating... [00m10s elapsed]
+aws_subnet.public-eu-west-1b: Still creating... [00m10s elapsed]
+aws_subnet.public-eu-west-1b: Creation complete after 13s [id=subnet-0ebb3cbadbe0436e8]
+aws_subnet.public-eu-west-1c: Creation complete after 13s [id=subnet-0b776b97f2b68c98c]
+aws_route_table_association.public-eu-west-1b: Creating...
+aws_route_table_association.public-eu-west-1c: Creating...
+aws_route_table_association.public-eu-west-1b: Creation complete after 2s [id=rtbassoc-0c775529f3e8bd5d4]
+aws_route_table_association.public-eu-west-1c: Creation complete after 2s [id=rtbassoc-0b02c6df6600a33a7]
+aws_subnet.public-eu-west-1a: Creation complete after 20s [id=subnet-0a6c4b4d7f665876b]
+aws_route_table_association.public-eu-west-1a: Creating...
+aws_nat_gateway.nat: Creating...
+aws_route_table_association.public-eu-west-1a: Creation complete after 1s [id=rtbassoc-0ee67754b92d7cd1c]
+aws_nat_gateway.nat: Still creating... [00m10s elapsed]
+aws_nat_gateway.nat: Still creating... [00m20s elapsed]
+aws_nat_gateway.nat: Still creating... [00m30s elapsed]
+aws_nat_gateway.nat: Still creating... [00m40s elapsed]
+aws_nat_gateway.nat: Still creating... [00m50s elapsed]
+aws_nat_gateway.nat: Still creating... [01m00s elapsed]
+aws_nat_gateway.nat: Still creating... [01m10s elapsed]
+aws_nat_gateway.nat: Still creating... [01m20s elapsed]
+aws_nat_gateway.nat: Still creating... [01m30s elapsed]
+aws_nat_gateway.nat: Still creating... [01m40s elapsed]
+aws_nat_gateway.nat: Still creating... [01m50s elapsed]
+aws_nat_gateway.nat: Still creating... [02m00s elapsed]
+aws_nat_gateway.nat: Creation complete after 2m2s [id=nat-0f8a6d1fc4caf7ff6]
+aws_route_table.private: Creating...
+aws_route_table.private: Creation complete after 3s [id=rtb-0b8984cffffce5159]
+aws_route_table_association.private-eu-west-1a: Creating...
+aws_route_table_association.private-eu-west-1b: Creating...
+aws_route_table_association.private-eu-west-1c: Creating...
+aws_route_table_association.private-eu-west-1b: Creation complete after 2s [id=rtbassoc-083abf34858bed3e8]
+aws_route_table_association.private-eu-west-1a: Creation complete after 2s [id=rtbassoc-08948f85bac2fce26]
+aws_route_table_association.private-eu-west-1c: Creation complete after 2s [id=rtbassoc-0dcdda27552df18b7]
+
+Apply complete! Resources: 18 added, 0 changed, 0 destroyed.
+VPC vpc-03f00f0a80f2e7194 is up. Open its Resource map in the console and screenshot it with the clock:
+   runs/run12/run12_resource_map.jpg
+
+GATE: Screenshot saved for run12?
+Type yes to continue (anything else stops): yes
+/Users/ronnie/Documents/TheoWAF/class8/SEIR_Foundations/AWS/Terraform/lesson4a/class5_21runs
+Destroy plan -> add/change/destroy = 0 0 18
+
+GATE: Destroy all 18 resources of run12?
+Type yes to continue (anything else stops): yes
+aws_route_table_association.private-eu-west-1b: Destroying... [id=rtbassoc-083abf34858bed3e8]
+aws_route_table_association.public-eu-west-1c: Destroying... [id=rtbassoc-0b02c6df6600a33a7]
+aws_route_table_association.private-eu-west-1c: Destroying... [id=rtbassoc-0dcdda27552df18b7]
+aws_route_table_association.public-eu-west-1b: Destroying... [id=rtbassoc-0c775529f3e8bd5d4]
+aws_route_table_association.private-eu-west-1a: Destroying... [id=rtbassoc-08948f85bac2fce26]
+aws_route_table_association.public-eu-west-1a: Destroying... [id=rtbassoc-0ee67754b92d7cd1c]
+aws_route_table_association.private-eu-west-1b: Destruction complete after 2s
+aws_route_table_association.private-eu-west-1c: Destruction complete after 2s
+aws_route_table_association.public-eu-west-1a: Destruction complete after 2s
+aws_subnet.private-eu-west-1b: Destroying... [id=subnet-0782b656661efbea0]
+aws_subnet.private-eu-west-1c: Destroying... [id=subnet-0ad7beee2fd6d3fd0]
+aws_route_table_association.public-eu-west-1c: Destruction complete after 2s
+aws_route_table_association.private-eu-west-1a: Destruction complete after 2s
+aws_subnet.public-eu-west-1c: Destroying... [id=subnet-0b776b97f2b68c98c]
+aws_route_table_association.public-eu-west-1b: Destruction complete after 2s
+aws_subnet.private-eu-west-1a: Destroying... [id=subnet-07f444aecbf1db4fa]
+aws_subnet.public-eu-west-1b: Destroying... [id=subnet-0ebb3cbadbe0436e8]
+aws_route_table.public: Destroying... [id=rtb-071a62415bbc03d12]
+aws_route_table.private: Destroying... [id=rtb-0b8984cffffce5159]
+aws_subnet.private-eu-west-1b: Destruction complete after 1s
+aws_subnet.private-eu-west-1c: Destruction complete after 1s
+aws_subnet.public-eu-west-1b: Destruction complete after 1s
+aws_subnet.public-eu-west-1c: Destruction complete after 1s
+aws_subnet.private-eu-west-1a: Destruction complete after 1s
+aws_route_table.private: Destruction complete after 1s
+aws_nat_gateway.nat: Destroying... [id=nat-0f8a6d1fc4caf7ff6]
+aws_route_table.public: Destruction complete after 1s
+aws_nat_gateway.nat: Still destroying... [id=nat-0f8a6d1fc4caf7ff6, 00m10s elapsed]
+aws_nat_gateway.nat: Still destroying... [id=nat-0f8a6d1fc4caf7ff6, 00m20s elapsed]
+aws_nat_gateway.nat: Still destroying... [id=nat-0f8a6d1fc4caf7ff6, 00m30s elapsed]
+aws_nat_gateway.nat: Still destroying... [id=nat-0f8a6d1fc4caf7ff6, 00m40s elapsed]
+aws_nat_gateway.nat: Still destroying... [id=nat-0f8a6d1fc4caf7ff6, 00m50s elapsed]
+aws_nat_gateway.nat: Destruction complete after 54s
+aws_internet_gateway.igw: Destroying... [id=igw-02448d550ff4235de]
+aws_eip.nat: Destroying... [id=eipalloc-01c3f735612cc808b]
+aws_subnet.public-eu-west-1a: Destroying... [id=subnet-0a6c4b4d7f665876b]
+aws_subnet.public-eu-west-1a: Destruction complete after 1s
+aws_eip.nat: Destruction complete after 1s
+aws_internet_gateway.igw: Destruction complete after 2s
+aws_vpc.run12: Destroying... [id=vpc-03f00f0a80f2e7194]
+aws_vpc.run12: Destruction complete after 1s
+
+Apply complete! Resources: 0 added, 0 changed, 18 destroyed.
+State list entries left: 0
+Logged to run_log.md:
+| run12 | 10.204.0.0/16 | 2026-12-20 | 07:34:25 | 07:39:58 | tfplan-1797773665.txt | 18 to add | 18 added | 18 destroyed (state: 0) | ronnie |
+Run 12 complete

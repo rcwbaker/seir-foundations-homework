@@ -71,7 +71,11 @@ terraform show -no-color "$PLAN.plan" > "runs/run$NN/$PLAN.txt"
 C=$(counts "$PLAN.plan")
 echo "Plan saved: runs/run$NN/$PLAN.txt  -> add/change/destroy = $C"
 [ "$C" = "18 0 0" ] || { echo "Plan is not 18 to add. Stopping."; rm -f "$PLAN.plan"; exit 1; }
-gate "Plan says 18 to add, 0 to change, 0 to destroy for run$NN. Apply it?"
+# Apply gate: I must type the run name itself (not just "yes"), so a stray "yes"
+# from muscle memory or a pipe can't apply the wrong run.
+printf '\n\033[1;33mGATE:\033[0m Plan says 18 to add, 0 to change, 0 to destroy for run%s.\nType run%s to apply (anything else stops): ' "$NN" "$NN"
+read -r ans
+[ "$ans" = "run$NN" ] || { echo "Stopped at gate. Nothing was applied."; rm -f "$PLAN.plan"; exit 1; }
 
 # --- A: apply exactly the plan I approved -------------------------------------
 terraform apply -input=false "$PLAN.plan"
@@ -96,4 +100,6 @@ echo "State list entries left: $LEFT"
 # --- log -----------------------------------------------------------------------
 printf '| run%s | 10.%s.0.0/16 | %s | %s | %s | %s.txt | 18 to add | 18 added | 18 destroyed (state: %s) | %s |\n' \
   "$NN" "$OCT" "$TODAY" "$START" "$(date +%H:%M:%S)" "$PLAN" "$LEFT" "$(whoami)" >> "$LOG"
-echo "Logged to run_log.md"
+echo "Logged to run_log.md:"
+tail -1 "$LOG"
+echo "Run $NN complete"

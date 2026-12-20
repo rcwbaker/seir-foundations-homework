@@ -1,0 +1,14 @@
+== us-east-1  (2026-12-20 07:50 CST)
+non-default VPCs : 0
+balerica-vpc     : 0
+instances (not terminated): 0
+NAT gateways (live): 0
+Elastic IPs      : 0
+EBS volumes      : 0
+== eu-west-1  (2026-12-20 07:50 CST)
+non-default VPCs : 0
+balerica-vpc     : 0
+instances (not terminated): 0
+NAT gateways (live): 0
+Elastic IPs      : 0
+EBS volumes      : 0

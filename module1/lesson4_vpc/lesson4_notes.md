@@ -39,7 +39,7 @@ Done 2026-12-01: terminated all three instances, then deleted the security group
 
 ## BAM (Week 7 extra credit, now required in Week 9)
 
-Everything for BAM_7.x is in [`bam7/`](bam7/). Evidence screenshots are in `screenshots/`: `BAM_7.1.jpg`, `BAM_7.2a.jpg`, `BAM_7.2b.jpg`, `BAM_7.3a.jpg` and `BAM_7.7.jpg` (taken 2026-12-17, 5:45–5:48 AM CST). The rest are still to come. Every BAM screenshot was taken on my Mac, with no EC2 instance, so there's no instance ID line. Each one shows the macOS menu-bar clock, and the terminal shots also show `whoami && date`.
+Everything for BAM_7.x is in [`bam7/`](bam7/). Evidence screenshots are in `screenshots/`: `BAM_7.1.jpg`, `BAM_7.2a.jpg`, `BAM_7.2b.jpg`, `BAM_7.3a.jpg` and `BAM_7.7.jpg` (taken 2026-12-17, 5:45–5:48 AM CST), and `BAM_7.4.jpg` and `BAM_7.5.jpg` (2026-12-20). `BAM_7.6.jpg` is still to come. Every BAM screenshot was taken on my Mac, with no EC2 instance, so there's no instance ID line. Each one shows the macOS menu-bar clock, and the terminal shots also show `whoami && date`.
 
 ### BAM_7.1: check my math with Python
 
@@ -90,13 +90,16 @@ Every story and task has SN-1 as its parent. Every subnet task lists its CIDR, m
 
 [`bam7/bam74_build.sh`](bam7/bam74_build.sh) builds in the CR's implementation order: VPC → IGW → both route tables → 3 public subnets → 6 private subnets. It saves every ID to `bam74_ids.env`. [`bam7/bam74_teardown.sh`](bam7/bam74_teardown.sh) runs the rollback plan: subnets → route tables → detach and delete the IGW → VPC. Then it lists the VPCs that are left. No NAT gateway and no Elastic IP, so nothing bills by the hour.
 
-- **Wrong or missing in the plan:** _(after the build)_. What I double-checked: every subnet CIDR against the AZ letter (last digit 1/2/3 = a/b/c), and that only ronnie-public-rt gets 0.0.0.0/0. Also that AWS won't delete a VPC while subnets, a non-default route table or an attached IGW still exist, which is why the teardown goes in that order.
-- **VPC ID:** _(after the build)_
-- **How I deleted it:** _(after the teardown)_
+- **Built:** 2026-12-20, 07:02 CST, with `bam74_build.sh` ([log](bam7/bam74_build.log)). Screenshot: [`BAM_7.4.jpg`](screenshots/BAM_7.4.jpg) (Resource map: 9 subnets, ronnie-public-rt, ronnie-private-rt, the main route table, ronnie-igw; clock 7:05 AM). **Note:** SN-19 did not yet have a classmate's APPROVED when I built this, so it was built before approval, against the assignment's advice for BAM_7.3 users.
+- **Wrong or missing in the plan:** nothing failed. The Resource map shows a **third** route table (the VPC's main route table, `rtb-01498fa927efed999`, no associations) that my plan didn't list, because AWS creates it with every VPC. What I double-checked: every subnet CIDR against the AZ letter (last digit 1/2/3 = a/b/c), and that only ronnie-public-rt gets 0.0.0.0/0. Also that AWS won't delete a VPC while subnets, a non-default route table or an attached IGW still exist, which is why the teardown goes in that order.
+- **VPC ID:** `vpc-06edd4a6a723448ba` (10.193.0.0/16, us-east-1)
+- **How I deleted it:** `bam74_teardown.sh` at 07:05 CST ([log](bam7/bam74_teardown.log)), in the rollback order: the 9 subnets, then the two route tables I created, then detach and delete the IGW, then the VPC (which also removes the main route table). AWS refused nothing, because each dependency was gone before the next delete. Afterwards only the default VPC (172.31.0.0/16) was left in us-east-1.
 
 ### BAM_7.5: schedule the teardown in Jira
 
 Ticket **SN-20**. It has the `teardown` label, is due **2026-12-22** (12:00 PM Eastern, written in the description), and has 1 story point. [`bam7/teardown_check.sh`](bam7/teardown_check.sh) checks the DONE WHEN list in both regions I used. On 2026-12-17 at 05:36 CST it found 0 non-default VPCs, 0 balerica-vpc, 0 instances, 0 NAT gateways, 0 Elastic IPs and 0 EBS volumes in both us-east-1 and eu-west-1.
+
+Final check on **2026-12-20 at 07:50 CST**, after the BAM_7.4 rollback and class-lab runs 08–14 ([log](bam7/teardown_check_2026-12-20.log)): 0 non-default VPCs, 0 balerica-vpc, 0 instances, 0 NAT gateways, 0 Elastic IPs and 0 EBS volumes in both regions. I added that as a comment on SN-20 and moved it to **Done**. Screenshot: [`BAM_7.5.jpg`](screenshots/BAM_7.5.jpg) (due date, `teardown` label, description, comment, Done, story point estimate 1, clock 7:52 AM). Runs 15–21 will be built and destroyed on Dec 21; I'll re-run the check afterwards and add a second comment.
 
 ### BAM_7.6: plan as code
 

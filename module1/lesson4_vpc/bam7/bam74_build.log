@@ -1,0 +1,17 @@
+ronnie
+Sun Dec 20 07:02:14 CST 2026
+SN-6  VPC  vpc-06edd4a6a723448ba
+SN-7  IGW  igw-090b7112eb2232f28 (attached)
+SN-8  public RT  rtb-0e47f3f109f3ff2ba (0.0.0.0/0 -> igw-090b7112eb2232f28)
+SN-9  private RT  rtb-04a88702114ba62f7 (local only)
+SN-10  ronnie-public-a  10.193.1.0/24  us-east-1a  subnet-0b2a05e46943777d0
+SN-11  ronnie-public-b  10.193.2.0/24  us-east-1b  subnet-0800582ad76f8a94f
+SN-12  ronnie-public-c  10.193.3.0/24  us-east-1c  subnet-01ced2d85b64dbeaa
+SN-13  ronnie-private1-a  10.193.11.0/24  us-east-1a  subnet-0277d041e7120e76d
+SN-14  ronnie-private1-b  10.193.12.0/24  us-east-1b  subnet-0353942bc457ecdbf
+SN-15  ronnie-private1-c  10.193.13.0/24  us-east-1c  subnet-0dc00d4a65bafc7e3
+SN-16  ronnie-private2-a  10.193.21.0/24  us-east-1a  subnet-0be620f38c8099bac
+SN-17  ronnie-private2-b  10.193.22.0/24  us-east-1b  subnet-06f8b2818e4aeb2fd
+SN-18  ronnie-private2-c  10.193.23.0/24  us-east-1c  subnet-0dd4b0c0a91d165fa
+
+Built. Resource map: https://us-east-1.console.aws.amazon.com/vpcconsole/home?region=us-east-1#VpcDetails:VpcId=vpc-06edd4a6a723448ba

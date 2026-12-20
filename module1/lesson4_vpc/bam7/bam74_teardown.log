@@ -1,0 +1,20 @@
+ronnie
+Sun Dec 20 07:05:10 CST 2026
+deleted subnet subnet-0277d041e7120e76d
+deleted subnet subnet-0353942bc457ecdbf
+deleted subnet subnet-0dc00d4a65bafc7e3
+deleted subnet subnet-0be620f38c8099bac
+deleted subnet subnet-06f8b2818e4aeb2fd
+deleted subnet subnet-0dd4b0c0a91d165fa
+deleted subnet subnet-0b2a05e46943777d0
+deleted subnet subnet-0800582ad76f8a94f
+deleted subnet subnet-01ced2d85b64dbeaa
+deleted route table rtb-0e47f3f109f3ff2ba
+deleted route table rtb-04a88702114ba62f7
+detached + deleted igw-090b7112eb2232f28
+deleted vpc-06edd4a6a723448ba
+----------------------------------------------------
+|                   DescribeVpcs                   |
++------------------------+-----------------+-------+
+|  vpc-052edeb6800caf2a2 |  172.31.0.0/16  |  True |
++------------------------+-----------------+-------+

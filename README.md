@@ -10,7 +10,7 @@ Theo WAF's SEIR Foundations Class 8. Format follows [Aaron's example repo](https
 | 4 | [`module1/lesson2_slack`](module1/lesson2_slack/) | ✅ |
 | 5 | [`module1/lesson3_jira`](module1/lesson3_jira/) | ✅ (BAM_5.x extra credit not attempted; needs a Jira API token) |
 | 7 | [`module1/lesson4_vpc`](module1/lesson4_vpc/) | ✅ main · 🟡 BAM_7.1/7.2/7.7 done; 7.3 needs a classmate's approval; 7.4 runs after approval; 7.5 after 7.4; 7.6 needs a Jira API token |
-| 8–9 | [`module1/lesson4a_terraform`](module1/lesson4a_terraform/) | ✅ labs, 21 runs, BAM_8.1, BAM_9.1/9.2/9.3/9.6/9.7 · 🟡 quiz drafted · ⏳ Udemy + Maarek S12/13 screenshots, BAM_9.4/9.5 (Jira token) |
+| 8–9 | [`module1/lesson4a_terraform`](module1/lesson4a_terraform/) | ✅ labs, 21 runs, BAM_8.1, BAM_9.1/9.2/9.3/9.6/9.7 · 🟡 quiz drafted · ✅ Maarek S12/13 quizzes · ⏳ Udemy screenshots, BAM_9.4/9.5 (Jira token) |
 | 8 (Dec 1) | [`module1/lesson7_terraform`](module1/lesson7_terraform/) | ✅ |
 | 10 | [`module1/week10_code_review`](module1/week10_code_review/) | ✅ code + questions · ⏳ Aaron's Sunday code |
 | 11 | [`module1/lesson4b_s3_static_site`](module1/lesson4b_s3_static_site/) | ✅ built, verified, destroyed (Dec 19) · ⏳ Udemy TF Cert S5–6, AWS TF S4 |

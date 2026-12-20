@@ -18,7 +18,7 @@ Notes: [lesson4a_notes.md](lesson4a_notes.md) · Week 7: [module1/lesson4_vpc](.
 | 21 runs (run01–run21, 10.193 → 10.213, max 7/day) | ✅ Batch 1 Dec 10 (run01–07); batch 2 Dec 11 (run08–14); batch 3 Dec 13 (run15–21) | `runs/runNN/` (table below) |
 | Terraform interview quiz | 🟡 All 12 answered (drafted 2026-12-19); fill in spotter/teammates and reword in your own words | [`terraform_interview_RonnieBaker.txt`](terraform_interview_RonnieBaker.txt) |
 | Udemy TF Cert Sections 3–4, Udemy AWS TF Section 2 (videos 10–16) + 3 | ⏳ To watch/code along | `Udemy_TFCert_Sections3-4.jpg`, `Udemy_AWSTF_Sections2-3.jpg` |
-| Maarek SAA Sections 12 and 13 quizzes | ⏳ To take | `Maarek_Section12_quiz.jpg`, `Maarek_Section13_quiz.jpg` |
+| Maarek SAA Sections 12 and 13 quizzes | ✅ Dec 20: Quiz 9 (S3, Section 12) 7/7; Quiz 10 (Advanced S3, Section 13) 9/9 | [`Maarek_Section12_quiz.jpg`](screenshots/Maarek_Section12_quiz.jpg), [`Maarek_Section13_quiz.jpg`](screenshots/Maarek_Section13_quiz.jpg) |
 | Week 7 BAM_7.1–7.7 (now required) | 🟡 7.1, 7.2, 7.7 done with screenshots; 7.3 CR SN-19 written (needs classmate approval); 7.4 build, 7.5 close-out and 7.6 run still open | [`lesson4_vpc/bam7/`](../lesson4_vpc/bam7/), BAM section of `lesson4_notes.md`; BAM_7.5 ticket SN-20 due **Dec 22, 2026** |
 | BAM_9.1, 9.6, 9.7 (extra credit) | ✅ | `BAM_9.1.jpg`, `BAM_9.6.jpg`, `BAM_9.7.jpg`, `BAM_9.7_destroy.jpg` |
 | BAM_9.2 (extra credit) | ✅ Dec 10 | `BAM_9.2_apply.jpg`, `BAM_9.2_resource_map.jpg`, `BAM_9.2_destroy.jpg` |

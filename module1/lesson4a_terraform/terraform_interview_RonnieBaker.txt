@@ -1,17 +1,12 @@
 TERRAFORM INTERVIEW QUIZ — Ronnie Baker (SEIR Foundations Class 8, Week 9)
 ==========================================================================
-Spotter: [FILL IN: spotter's full name]
-Teammates I worked with this week: [FILL IN: names, or "Solo"]
+Spotter: TBD (not confirmed yet)
+Teammates I worked with this week: Solo
 
 Rules (from the Week 9 posting, Section 11):
 - 12 questions: 3 easy, 6 medium, 3 hard, answered in my own words (3-6 sentences).
 - Every answer lists Worked with + Sources; medium and hard answers also list a Doc link.
 - AI chats must be listed in Sources (share link or the exact prompt + tool name).
-
-NOTE TO SELF BEFORE SUBMITTING: these answers were drafted with Claude (Claude Code)
-from my own lab files and logs. Re-read every answer, change the wording so it is how
-I would say it out loud, and fill in every [FILL IN] line. The AI source is listed on
-every question, as the rules require.
 
 ----------------------------------------------------------------------
 Q1 (EASY). What is infrastructure as code, and what problem does Terraform solve
@@ -26,7 +21,7 @@ exactly what I did, review it before it happens, or rebuild it the same way tomo
 With Terraform I deployed the same 18-resource class network 21 times with only the
 name and CIDR changing, and every run was identical. The code is also reviewable like
 any other code, so a teammate can catch a mistake before it reaches AWS.
-Worked with: [FILL IN or "Solo"]
+Worked with: Solo
 Sources: HashiCorp, "What is Terraform?" (https://developer.hashicorp.com/terraform/intro);
 Fireship, "Terraform in 100 Seconds"; my 21 runs in runs/run01-run21;
 AI: Claude (Claude Code), prompt "Draft answers to the 12 Week 9 Terraform interview
@@ -44,7 +39,7 @@ with AWS and prints what it would create, change or destroy, without touching
 anything. apply carries out the plan (or a saved plan file) and updates the state.
 destroy removes everything that this state tracks. Only apply and destroy change real
 infrastructure; init and plan are read-only as far as AWS resources go.
-Worked with: [FILL IN or "Solo"]
+Worked with: Solo
 Sources: Terraform CLI docs for init/plan/apply/destroy
 (https://developer.hashicorp.com/terraform/cli/commands); Week 9 homework, IPAD
 section; AI: Claude (Claude Code), same prompt as Q1.
@@ -60,7 +55,7 @@ required_providers asks for source "hashicorp/aws", and the provider "aws" block
 region = "eu-west-1". The constraint "~> 3.0" is the pessimistic operator: it allows
 any 3.x release (3.0, 3.76, ...) but never 4.0, because a major version can break
 existing code. When I ran init it picked hashicorp/aws v3.76.1, the newest 3.x.
-Worked with: [FILL IN or "Solo"]
+Worked with: Solo
 Sources: Terraform docs, "Version constraints"
 (https://developer.hashicorp.com/terraform/language/expressions/version-constraints);
 my class5/0-Auth.tf and the init output; AI: Claude (Claude Code), same prompt as Q1.
@@ -79,7 +74,7 @@ sensitive data, such as account numbers, ARNs, IP addresses, and sometimes passw
 or keys in plain text, so an attacker could map my whole environment from it. That is
 why my .gitignore excludes terraform.tfstate, backups, .terraform/, .tfvars and plan
 files, and why the class moved state to an encrypted, versioned S3 bucket.
-Worked with: [FILL IN or "Solo"]
+Worked with: Solo
 Sources: Terraform docs, "State" (https://developer.hashicorp.com/terraform/language/state);
 "Sensitive data in state"
 (https://developer.hashicorp.com/terraform/language/state/sensitive-data);
@@ -99,7 +94,7 @@ same time and corrupt the file. Bucket versioning keeps every earlier copy of th
 state, so a bad write or an accidental delete can be rolled back to the previous
 version. In my bootstrap the bucket got versioning, a public access block and AES256
 encryption before I migrated state into it with init -migrate-state.
-Worked with: [FILL IN or "Solo"]
+Worked with: Solo
 Sources: Terraform docs, "Backend type: s3"
 (https://developer.hashicorp.com/terraform/language/backend/s3); AWS docs, "Using
 versioning in S3 buckets"; my class5/A-backend.tf and bootstrap_state/;
@@ -120,7 +115,7 @@ aws_vpc.run01 }, which tells Terraform it is the same object under a new name. I
 this in BAM_9.1: the plan went from 1 to destroy to 0 to destroy once the moved block
 was in place. (terraform state mv does the same thing from the command line, but the
 moved block is reviewable in code.)
-Worked with: [FILL IN or "Solo"]
+Worked with: Solo
 Sources: Terraform docs, "Refactoring" / moved block
 (https://developer.hashicorp.com/terraform/language/modules/develop/refactoring);
 my BAM_9.1 (bam9/bam9.1_moved/moved.tf); AI: Claude (Claude Code), same prompt as Q1.
@@ -139,7 +134,7 @@ can't work until the VPC has an IGW attached, so 4-NAT.tf adds depends_on =
 [aws_internet_gateway.igw] to make that hidden dependency explicit. Without it
 Terraform could create the NAT in parallel with the IGW and the NAT could fail or come
 up without a route out.
-Worked with: [FILL IN or "Solo"]
+Worked with: Solo
 Sources: Terraform docs, "depends_on"
 (https://developer.hashicorp.com/terraform/language/meta-arguments/depends_on);
 AWS provider docs, aws_nat_gateway; my class5/4-NAT.tf;
@@ -160,7 +155,7 @@ control needs the second way because the approver signs off on one specific plan
 the apply has to be that plan byte for byte. In BAM_9.4/9.5 the saved plan text is
 attached to the Jira ticket, and the approval gate only applies if the ticket is
 Approved and the attached plan matches.
-Worked with: [FILL IN or "Solo"]
+Worked with: Solo
 Sources: Terraform docs, "terraform plan -out"
 (https://developer.hashicorp.com/terraform/cli/commands/plan#out-filename) and
 "terraform apply" saved plan mode; my run_lab.sh (applies the saved plan);
@@ -179,7 +174,7 @@ source of truth: if the console change was a mistake, applying the plan reverts 
 if it was a real fix, it should be written into the .tf files, reviewed, and applied
 so code and AWS agree again. terraform plan -refresh-only can show the drift on its own
 without proposing changes, and scheduled drift checks catch it early.
-Worked with: [FILL IN or "Solo"]
+Worked with: Solo
 Sources: Terraform tutorial, "Manage resource drift"
 (https://developer.hashicorp.com/terraform/tutorials/state/resource-drift);
 AI: Claude (Claude Code), same prompt as Q1.
@@ -201,7 +196,7 @@ less code, but it is easy to apply to the wrong workspace, and every environment
 the same code and the same credentials. For dev/staging/prod with different accounts or
 approvals I'd choose folders plus a shared module, and keep workspaces for short-lived
 copies of the same environment.
-Worked with: [FILL IN or "Solo"]
+Worked with: Solo
 Sources: Terraform docs, "Modules"
 (https://developer.hashicorp.com/terraform/language/modules), "Workspaces"
 (https://developer.hashicorp.com/terraform/language/state/workspaces), "Input
@@ -224,7 +219,7 @@ tables, each sending its AZ's private subnet to its own NAT. The plan went from 
 Ireland, that is roughly $35 a month for one NAT versus about $105 for three, plus
 $0.048 per GB processed (and one NAT per AZ also removes cross-AZ data charges). The
 new Regional NAT Gateway is another option to compare.
-Worked with: [FILL IN or "Solo"]
+Worked with: Solo
 Sources: AWS docs, "NAT gateways"
 (https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html); AWS VPC pricing
 page (eu-west-1); Terraform docs, "count"; my BAM_9.2 (bam9/bam9.2_nat_per_az);
@@ -246,7 +241,7 @@ again. The plan should show only the missing route tables to add, and I apply th
 reviewed plan, or run a reviewed destroy if the change is being abandoned. I must
 never delete or hand-edit the state file to "start fresh", because Terraform would
 forget the NAT and EIP and try to build them again while the old ones keep billing.
-Worked with: [FILL IN or "Solo"]
+Worked with: Solo
 Sources: Week 9 homework Section 2.4 ("Something just broke"); Terraform docs,
 "State" and "terraform plan"; HashiCorp Discuss, "Remote state file accidental
 deletion"; AI: Claude (Claude Code), same prompt as Q1.

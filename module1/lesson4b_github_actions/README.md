@@ -40,4 +40,4 @@ Due **Tue Jan 5, 2027, 12:00 PM ET** (11:00 AM Central). Posting: [lab4b.0_wk11_
 - **Items still missing, and when I'll finish them:** BAM_7.3 (classmate approval), BAM_7.6 + BAM_9.4/9.5 (Jira API token), Week 9 quiz group lines — [FILL IN dates]
 - **Confirmation that my S3 website is destroyed:** [FILL IN]
 - **Confirmation that no `tf-actions-vpc` is left in `us-east-1`:** confirmed 2026-12-26 00:35 CST — only the default VPC remains.
-- **Confirmation that the `github-actions-wk11` access key is deleted:** [FILL IN]
+- **Confirmation that the `github-actions-wk11` access key is deleted:** deleted 2026-12-26 (IAM shows 0 access keys); the AWS secrets were also removed from all 7 run repos.

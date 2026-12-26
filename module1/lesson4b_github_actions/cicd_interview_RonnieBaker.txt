@@ -1,0 +1,99 @@
+CI/CD INTERVIEW QUIZ — Ronnie Baker
+My group: [FILL IN full names]
+
+NOTE TO SELF: every answer below is an AI (Claude) DRAFT written to study from. Before submitting:
+work each question through with my group (2+ sessions, different days), fill in Asked by / Also there /
+Follow-up, and rewrite the answer in my own words. Keep "Claude (AI chat)" in Sources if I still used it.
+
+Q1: What are continuous integration, continuous delivery, and GitOps? Where do you see each one in this week's pipeline?
+Asked by: [FILL IN]
+Also there (if anyone): [FILL IN]
+Follow-up question I got: [FILL IN]
+Answer: Continuous integration means every change is merged often and checked automatically; in our pipeline that is the plan job running terraform fmt -check, validate and plan on every push. Continuous delivery means every change that passes is ready to release, and continuous deployment goes one step further and releases it automatically, which is what our apply job does after the plan job succeeds. GitOps means Git is the source of truth for infrastructure: what is on main is what should exist in AWS. Our pipeline is GitOps-style because pushing to main is the only thing that changes the VPC.
+Sources: Claude (AI chat); GitHub Docs "Understanding GitHub Actions"
+
+Q2: Explain workflow, event, job, step, and runner, using your own terraform-apply.yml as the example.
+Asked by: [FILL IN]
+Also there (if anyone): [FILL IN]
+Follow-up question I got: [FILL IN]
+Answer: The workflow is the whole terraform-apply.yml file, named "Deploy Infrastructure with Terraform". The event is what starts it: a push to main, or workflow_dispatch for a manual run. It has two jobs, plan and apply, and apply only starts after plan succeeds because of needs: plan. Each job is a list of steps, such as Checkout, Configure AWS Credentials, Terraform Init and Terraform Plan. Each job runs on its own runner, a fresh ubuntu-24.04 virtual machine that GitHub creates and throws away.
+Sources: Claude (AI chat); GitHub Docs "Understanding GitHub Actions"
+
+Q3: How is GitHub Actions different from Jenkins? Give one reason a company might pick each.
+Asked by: [FILL IN]
+Also there (if anyone): [FILL IN]
+Follow-up question I got: [FILL IN]
+Answer: GitHub Actions is built into GitHub, uses YAML files in the repo, and runs on hosted runners by default, so there is no server to maintain. Jenkins is a self-hosted open-source server with a huge plugin ecosystem, configured with Jenkinsfiles (Groovy) or the UI. A company already on GitHub that wants low maintenance would pick Actions. A company with strict on-premises requirements, many non-GitHub repos, or years of existing Jenkins pipelines might keep Jenkins.
+Sources: Claude (AI chat); Abhishek Veeramalla "Actions vs Jenkins" (deep-dive video)
+
+Q4: The plan and apply jobs run on different machines. How does the plan get from one to the other? Why not run terraform apply -auto-approve instead?
+Asked by: [FILL IN]
+Also there (if anyone): [FILL IN]
+Follow-up question I got: [FILL IN]
+Answer: The plan job saves the plan with terraform plan -out=tfplan and uploads tfplan and .terraform.lock.hcl with actions/upload-artifact; the apply job downloads that artifact and runs terraform apply tfplan. That way apply executes exactly the plan that was reviewed in the log, with the same provider versions. With apply -auto-approve, Terraform would make a brand-new plan at apply time, so if AWS or the state changed between jobs it could do something nobody saw. A saved plan also fails safely if the state changed, instead of applying a surprise.
+Sources: Claude (AI chat)
+Doc link: https://developer.hashicorp.com/terraform/tutorials/automation/automate-terraform
+
+Q5: How does the pipeline log in to AWS? Where is the key stored, who can see it, and what would you do if it leaked?
+Asked by: [FILL IN]
+Also there (if anyone): [FILL IN]
+Follow-up question I got: [FILL IN]
+Answer: The aws-actions/configure-aws-credentials step reads AWS_ACCESS_KEY_ID and AWS_SECRET_ACCESS_KEY from the repo's GitHub Actions secrets and exports them for the later steps. Secrets are encrypted, are masked in logs, and can't be read back in the UI even by the repo owner; only workflows running in that repo can use them. If the key leaked, the first thing is to deactivate and delete it in IAM right away, because deleting the commit doesn't stop anyone who already copied it. Then check CloudTrail for what the key did, create a new key, and update the secret.
+Sources: Claude (AI chat)
+Doc link: https://docs.github.com/en/actions/security-for-github-actions/security-guides/using-secrets-in-github-actions
+
+Q6: What would happen if you deleted the backend "s3" block and pushed twice?
+Asked by: [FILL IN]
+Also there (if anyone): [FILL IN]
+Follow-up question I got: [FILL IN]
+Answer: Without a backend, Terraform uses local state, so on push 1 the state file is written on the runner's disk and thrown away when the job ends. The VPC still gets created in AWS. On push 2 the new runner starts with no state, thinks nothing exists, and creates a second tf-actions-vpc. Every push adds another VPC that Terraform no longer tracks, so terraform destroy can't remove them and you have to clean them up by hand.
+Sources: Claude (AI chat)
+Doc link: https://developer.hashicorp.com/terraform/language/backend/s3
+
+Q7: Two teammates push to main one minute apart. What could go wrong, and what two things can protect you?
+Asked by: [FILL IN]
+Also there (if anyone): [FILL IN]
+Follow-up question I got: [FILL IN]
+Answer: Two pipelines could run at the same time against the same state, so one could apply a plan that the other already made stale, or both could write the state file and corrupt it. The first protection is state locking, which is in main.tf as use_lockfile = true on the S3 backend, so the second run waits or fails instead of writing over the first. The second is a concurrency group in the workflow, so GitHub queues runs for the same branch one at a time. Together they stop overlapping applies.
+Sources: Claude (AI chat)
+Doc link: https://docs.github.com/en/actions/writing-workflows/choosing-what-your-workflow-does/control-the-concurrency-of-workflows-and-jobs
+
+Q8: A pipeline is red. Walk me through how you find the cause. Use one of your own red runs as the example.
+Asked by: [FILL IN]
+Also there (if anyone): [FILL IN]
+Follow-up question I got: [FILL IN]
+Answer: [FILL IN with my own red run once the 7 runs are done, or a groupmate's.] Open the Actions tab, open the failed run, and go to the FIRST red step, because later steps often fail only because an earlier one did. Expand that step's log and read the first error line, for example a missing secret ("Could not load credentials"), an fmt -check failure, or a backend access error. Fix it in the same run's repo, push, and confirm the rerun goes green.
+Sources: Claude (AI chat)
+Doc link: https://docs.github.com/en/actions/monitoring-and-troubleshooting-workflows/using-workflow-run-logs
+
+Q9: You need to add a step to a production workflow that you didn't write. How do you work out what the file does, and how do you test your change without breaking the deploy?
+Asked by: [FILL IN]
+Also there (if anyone): [FILL IN]
+Follow-up question I got: [FILL IN]
+Answer: First read the on: block to see what triggers it, then each job's needs and if conditions, and find which steps change something real (terraform apply, destroy). Then make the change on a separate branch, ideally in a copy of the workflow that only runs on workflow_dispatch or a pull request and never runs apply. Run it there, check the logs, and open a pull request so someone reviews it before it reaches main. Only merge once it has passed on the branch.
+Sources: Claude (AI chat); posting Section 8
+Doc link: https://docs.github.com/en/actions/writing-workflows/workflow-syntax-for-github-actions
+
+Q10: Security: replace the stored AWS keys with OIDC. How does AWS decide whether to trust a job? What happens if the trust policy is too loose?
+Asked by: [FILL IN]
+Also there (if anyone): [FILL IN]
+Follow-up question I got: [FILL IN]
+Answer: With OIDC, GitHub gives each job a short-lived signed token, and the job calls AWS STS AssumeRoleWithWebIdentity to swap it for temporary credentials, so no long-lived key is stored anywhere. AWS trusts the job only if the token is from the GitHub OIDC provider registered in IAM and its claims match the role's trust policy, especially aud = sts.amazonaws.com and sub, which names the repo and branch (for example repo:rcwbaker/my-repo:ref:refs/heads/main). If the sub condition is too loose, such as repo:* or repo:rcwbaker/*:*, any repo or any branch, including a fork or a pull request branch, could assume the role and change the account.
+Sources: Claude (AI chat)
+Doc link: https://docs.github.com/en/actions/security-for-github-actions/security-hardening-your-deployments/configuring-openid-connect-in-amazon-web-services
+
+Q11: Supply chain: your workflow uses actions/checkout@v7. Who controls what that tag points to? How would you make sure the code you run tomorrow is the code you reviewed today, and what does that cost you?
+Asked by: [FILL IN]
+Also there (if anyone): [FILL IN]
+Follow-up question I got: [FILL IN]
+Answer: The owner of the action's repository controls the v7 tag, and tags can be moved, so if that repo were compromised, v7 could point to malicious code that would run with my secrets. To be sure I run what I reviewed, I pin the action to its full-length commit SHA (uses: actions/checkout@<40-char sha> # v7). The cost is that I no longer get fixes and security patches automatically, so I need a tool like Dependabot to propose updates and someone to review them.
+Sources: Claude (AI chat)
+Doc link: https://docs.github.com/en/actions/security-for-github-actions/security-guides/security-hardening-for-github-actions#using-third-party-actions
+
+Q12: Design: a company has dev, staging, and prod, and prod needs a human's approval. Design the pipeline. Where does each environment's state live, who can approve, and what happens if nobody answers?
+Asked by: [FILL IN]
+Also there (if anyone): [FILL IN]
+Follow-up question I got: [FILL IN]
+Answer: Use one workflow that plans and applies to dev on every merge, promotes the same code to staging, and then to prod. Each environment has its own state file (separate keys, ideally separate buckets and AWS accounts) so a mistake in dev can't touch prod. In GitHub, prod is an environment with required reviewers, such as two named senior engineers who did not write the change, and its own OIDC role. If nobody approves, the job waits and then times out, and the safe default is that nothing is deployed.
+Sources: Claude (AI chat)
+Doc link: https://docs.github.com/en/actions/managing-workflow-runs-and-deployments/managing-deployments/managing-environments-for-deployment

@@ -1,0 +1,29 @@
+SPOTTER AND GROUP LOG — Ronnie Baker
+
+PART 1: MY SPOTTER
+Spotter: [FILL IN full name]
+
+Runs they checked for me (at least one):
+Run | Date and time | Commit ID | What they caught, or "all good"
+    |               |           |
+
+Runs I checked for them (I took the screenshot and wrote my initials on it):
+Run | Date and time | Commit ID | What I caught, or "all good"
+    |               |           |
+
+PART 2: MY GROUP
+Group: [FILL IN full names]
+
+Session | Date and time | Who was there | Quiz questions we covered
+1       |               |               |
+2       |               |               |
+
+PART 3: WHAT HAPPENED
+What I learned from them (3+ sentences, something specific):
+[FILL IN]
+
+What I helped them with (3+ sentences, something specific):
+[FILL IN]
+
+Where we got stuck, and how we got out:
+[FILL IN]
